@@ -1792,6 +1792,127 @@ footer{
     }
 }
 
+/* ===== KEEPER SERVICE & SUPPORT ===== */
+
+.service-section {
+    position: relative;
+    width: 100%;
+    min-height: 650px;
+    padding: 65px 4%;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(48, 20, 8, 0.15),
+            rgba(48, 20, 8, 0.05)
+        ),
+        url('service-support-bg.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.service-content {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.service-left {
+    width: 62%;
+    max-width: 850px;
+}
+
+.service-tag {
+    display: inline-block;
+    color: #F4CA73;
+    font-size: 16px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.service-left h2 {
+    color: #FFF8EB;
+    font-size: clamp(38px, 4.5vw, 62px);
+    line-height: 1.08;
+    margin-bottom: 22px;
+    font-family: Georgia, serif;
+}
+
+.service-left h2 span {
+    display: block;
+    color: #EFC36E;
+}
+
+.service-description {
+    color: #FFF5E7;
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 690px;
+    margin-bottom: 35px;
+}
+
+.service-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.service-card {
+    border: 1px solid #C99B49;
+    border-radius: 17px;
+    padding: 25px 15px;
+    text-align: center;
+    background: rgba(55, 25, 10, 0.55);
+    backdrop-filter: blur(5px);
+    transition: 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    background: rgba(115, 66, 28, 0.75);
+}
+
+.service-icon {
+    color: #F2C66F;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    color: #FFF5E7;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #EADCCB;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.service-button {
+    display: inline-block;
+    padding: 17px 35px;
+    background: linear-gradient(135deg, #FFE08A, #E8A92D);
+    color: #321B10;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 800;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+.service-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+}
+
 </style>
 </head>
 
@@ -2318,11 +2439,57 @@ style="position:absolute;right:20px;top:50%;transform:translateY(-50%);z-index:2
 
 </section>
 
-<section class="section" id="service">
-  <h2>Service & Support</h2>
-  <div class="gold-line"></div>
-  <p>We are here to support your water solutions.</p>
+
+<section class="service-section" id="service">
+
+    <div class="service-content">
+
+        <div class="service-left">
+            <span class="service-tag">SERVICE & SUPPORT</span>
+
+            <h2>
+                Reliable Service &
+                <span>Dedicated Support</span>
+            </h2>
+
+            <p class="service-description">
+                We ensure a hassle-free experience with expert
+                installation, timely maintenance and dedicated
+                customer assistance for all KEEPER products.
+            </p>
+
+            <div class="service-cards">
+
+                <div class="service-card">
+                    <div class="service-icon">⚒</div>
+                    <h3>Installation & Setup</h3>
+                    <p>Professional and safe installation by trained experts.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">⚙</div>
+                    <h3>Maintenance & Repair</h3>
+                    <p>Periodic service, filter replacement and quick repairs.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">♧</div>
+                    <h3>Customer Assistance</h3>
+                    <p>Dedicated support for product queries and guidance.</p>
+                </div>
+
+            </div>
+
+            <a href="#contact" class="service-button">
+                Get Support Now →
+            </a>
+
+        </div>
+
+    </div>
+
 </section>
+
 
 <section class="section" id="about">
   <h2>About KEEPER</h2>
