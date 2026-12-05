@@ -1346,6 +1346,452 @@ footer{
 .keeper-view-all-button::after {
     color: #fff4d5 !important;
 }
+  
+/* ===== KEEPER TECHNOLOGY & INNOVATION ===== */
+
+.tech-section {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background: #F4EBDD;
+    overflow: hidden;
+}
+
+/* Technology Hero Image */
+
+.tech-hero-image {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.tech-hero-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Technology Process Section */
+
+.tech-process {
+    background: linear-gradient(135deg, #32180F, #60351F, #32180F);
+    color: #F8EFE2;
+    text-align: center;
+    padding: 65px 25px;
+    margin: 35px 2%;
+    border-radius: 22px;
+    border: 1px solid #C9A45C;
+}
+
+.tech-process h2 {
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #E8C47B;
+}
+
+.tech-process .gold-line {
+    width: 75px;
+    height: 3px;
+    background: #D6AE62;
+    margin: 18px auto;
+    border-radius: 5px;
+}
+
+.tech-process p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #F4EBDD;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+    .tech-section {
+        padding: 0;
+    }
+
+    .tech-hero-image img {
+        width: 100%;
+        height: auto;
+    }
+
+    .tech-process {
+        margin: 20px 12px;
+        padding: 40px 18px;
+        border-radius: 16px;
+    }
+
+    .tech-process h2 {
+        font-size: 27px;
+    }
+
+    .tech-process p {
+        font-size: 14px;
+    }
+}
+
+/* ===== TECHNOLOGY CARDS ===== */
+
+.tech-heading {
+    text-align: center;
+    padding: 65px 20px 35px;
+    background: #F4EBDD;
+}
+
+.tech-heading h2 {
+    color: #40251F;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 750;
+    margin-bottom: 12px;
+}
+
+.tech-heading .gold-line {
+    width: 75px;
+    height: 3px;
+    background: #C9A45C;
+    margin: 15px auto;
+}
+
+.tech-heading p {
+    color: #70584A;
+    font-size: 16px;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+    padding: 15px 4% 65px;
+    background: #F4EBDD;
+}
+
+.tech-card {
+    background: linear-gradient(145deg, #FFFDF8, #EFE1CD);
+    border: 1px solid #D5B77D;
+    border-radius: 18px;
+    padding: 30px 16px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(64, 37, 31, 0.09);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tech-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(64, 37, 31, 0.16);
+}
+
+.tech-icon {
+    width: 76px;
+    height: 76px;
+    border: 2px solid #C9A45C;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: #8A5B25;
+    font-size: 38px;
+}
+
+.tech-card h3 {
+    color: #40251F;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.tech-card p {
+    color: #665247;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 900px) {
+    .tech-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        padding: 15px 18px 45px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tech-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .tech-card {
+        padding: 22px 10px;
+    }
+
+    .tech-card h3 {
+        font-size: 16px;
+    }
+
+    .tech-card p {
+        font-size: 12px;
+    }
+
+    .tech-icon {
+        width: 62px;
+        height: 62px;
+        font-size: 30px;
+    }
+}
+
+/* ===== PURIFICATION PROCESS STEPS ===== */
+
+.tech-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 35px;
+    text-align: left;
+}
+
+.tech-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(201, 164, 92, 0.45);
+    border-radius: 14px;
+    transition: 0.3s ease;
+}
+
+.tech-step:hover {
+    background: rgba(201, 164, 92, 0.13);
+    transform: translateY(-4px);
+}
+
+.tech-step span {
+    min-width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #D6AE62;
+    color: #40251F;
+    font-size: 17px;
+    font-weight: 800;
+    border-radius: 50%;
+}
+
+.tech-step h3 {
+    color: #E8C47B;
+    font-size: 18px;
+    margin: 3px 0 8px;
+}
+
+.tech-step p {
+    color: #F4EBDD;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .tech-steps {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .tech-step {
+        padding: 15px;
+    }
+}
+
+/* ===== INNOVATION & ENGINEERING ===== */
+
+.innovation-section {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 45px;
+    align-items: center;
+    padding: 65px 5%;
+    background: #F4EBDD;
+}
+
+.innovation-tag {
+    color: #A77B36;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.innovation-content h2 {
+    color: #40251F;
+    font-size: clamp(27px, 3vw, 38px);
+    margin: 12px 0;
+}
+
+.innovation-content .gold-line {
+    width: 65px;
+    height: 3px;
+    background: #C9A45C;
+    margin: 15px 0;
+}
+
+.innovation-content p {
+    color: #70584A;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.innovation-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.innovation-item {
+    text-align: center;
+    padding: 25px 12px;
+    border-left: 1px solid #D5B77D;
+}
+
+.innovation-icon {
+    color: #9B702F;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.innovation-item h3 {
+    color: #40251F;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.innovation-item p {
+    color: #70584A;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .innovation-section {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 40px 20px;
+    }
+
+    .innovation-features {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .innovation-item {
+        border-left: none;
+        border-bottom: 1px solid #D5B77D;
+        padding: 20px 10px;
+    }
+}
+
+/* ===== WHY KEEPER TECHNOLOGY ===== */
+
+.why-keeper {
+    background: linear-gradient(135deg, #321B15, #563323, #321B15);
+    padding: 65px 5%;
+    text-align: center;
+    color: #F4EBDD;
+    border-top: 2px solid #C9A45C;
+}
+
+.why-keeper h2 {
+    color: #E8C47B;
+    font-size: clamp(27px, 4vw, 40px);
+    margin-bottom: 12px;
+}
+
+.why-keeper .gold-line {
+    width: 75px;
+    height: 3px;
+    background: #C9A45C;
+    margin: 18px auto;
+}
+
+.why-subtitle {
+    color: #E7D6BD;
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto 40px;
+}
+
+.why-item {
+    padding: 25px 12px;
+    border: 1px solid rgba(201,164,92,0.5);
+    border-radius: 15px;
+    background: rgba(255,255,255,0.04);
+    transition: 0.3s ease;
+}
+
+.why-item:hover {
+    background: rgba(201,164,92,0.12);
+    transform: translateY(-5px);
+}
+
+.why-icon {
+    color: #D9B66D;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.why-item h3 {
+    color: #F4EBDD;
+    font-size: 16px;
+}
+
+.why-button {
+    display: inline-block;
+    padding: 15px 32px;
+    background: #C9A45C;
+    color: #321B15;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: 0.3s ease;
+}
+
+.why-button:hover {
+    background: #F4EBDD;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .why-keeper {
+        padding: 45px 16px;
+    }
+
+    .why-item {
+        padding: 20px 8px;
+    }
+
+    .why-item h3 {
+        font-size: 14px;
+    }
+}
+
 </style>
 </head>
 
@@ -1704,10 +2150,172 @@ style="position:absolute;right:20px;top:50%;transform:translateY(-50%);z-index:2
 </section>
 
 
-<section class="section" id="technology">
-  <h2>Technology & Innovation</h2>
-  <div class="gold-line"></div>
-  <p>Discover our water purification technologies.</p>
+<section class="tech-section" id="technology">
+
+    <div class="tech-hero-image">
+        <img src="technology-hero.jpeg"
+             alt="KEEPER Advanced Water Purification Technology">
+    </div>
+
+<div class="tech-heading">
+    <h2>Our Purification Technologies</h2>
+    <div class="gold-line"></div>
+    <p>Advanced Technologies for Pure, Safe & Healthy Water.</p>
+</div>
+
+<div class="tech-grid">
+
+    <div class="tech-card">
+        <div class="tech-icon">◉</div>
+        <h3>RO Filtration</h3>
+        <p>Advanced membrane filtration to reduce dissolved impurities and unwanted contaminants.</p>
+    </div>
+
+    <div class="tech-card">
+        <div class="tech-icon">☼</div>
+        <h3>UV Sterilization</h3>
+        <p>UV technology helps protect water against harmful microorganisms.</p>
+    </div>
+
+    <div class="tech-card">
+        <div class="tech-icon">◈</div>
+        <h3>UF Filtration</h3>
+        <p>Fine membrane filtration helps remove suspended particles from water.</p>
+    </div>
+
+    <div class="tech-card">
+        <div class="tech-icon">✧</div>
+        <h3>Mineral Enrichment</h3>
+        <p>Essential minerals like Calcium and Magnesium for balanced water.</p>
+    </div>
+
+    <div class="tech-card">
+        <div class="tech-icon">♧</div>
+        <h3>Alkaline Ionization</h3>
+        <p>Advanced ionization technology for adjustable water pH.</p>
+    </div>
+
+</div>
+
+    <div class="tech-process">
+        <h2>How Our Technology Works</h2>
+        <div class="gold-line"></div>
+        <p>A Multi-Stage Purification Process for Superior Water Quality.</p>
+      
+<div class="tech-steps">
+
+    <div class="tech-step">
+        <span>01</span>
+        <div>
+            <h3>Pre-Filtration</h3>
+            <p>Helps remove dust, sand and larger suspended particles.</p>
+        </div>
+    </div>
+
+    <div class="tech-step">
+        <span>02</span>
+        <div>
+            <h3>RO Purification</h3>
+            <p>Advanced membrane filtration reduces dissolved impurities.</p>
+        </div>
+    </div>
+
+    <div class="tech-step">
+        <span>03</span>
+        <div>
+            <h3>UV & UF Protection</h3>
+            <p>Additional purification stages for improved water quality.</p>
+        </div>
+    </div>
+
+    <div class="tech-step">
+        <span>04</span>
+        <div>
+            <h3>Mineral & Alkaline Stage</h3>
+            <p>Mineral enrichment and pH adjustment where supported by the system.</p>
+        </div>
+    </div>
+
+</div>
+
+    </div>
+
+<div class="innovation-section">
+
+    <div class="innovation-content">
+        <span class="innovation-tag">OUR COMMITMENT</span>
+        <h2>Innovation & Engineering</h2>
+        <div class="gold-line"></div>
+        <p>
+            Driven by continuous innovation, advanced engineering
+            and quality-focused manufacturing, KEEPER delivers
+            reliable water purification and treatment solutions
+            for modern homes and industries.
+        </p>
+    </div>
+
+    <div class="innovation-features">
+
+        <div class="innovation-item">
+            <div class="innovation-icon">⚙</div>
+            <h3>R&D Driven Design</h3>
+            <p>Thoughtful engineering and continuous innovation.</p>
+        </div>
+
+        <div class="innovation-item">
+            <div class="innovation-icon">⌂</div>
+            <h3>Advanced Manufacturing</h3>
+            <p>Modern production and engineering standards.</p>
+        </div>
+
+        <div class="innovation-item">
+            <div class="innovation-icon">✧</div>
+            <h3>Quality Assurance</h3>
+            <p>Focus on reliability, performance and quality.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="why-keeper">
+
+    <h2>Why Choose KEEPER Technology?</h2>
+    <div class="gold-line"></div>
+    <p class="why-subtitle">
+        Technology Designed for Better Water Solutions
+    </p>
+
+    <div class="why-grid">
+
+        <div class="why-item">
+            <div class="why-icon">♧</div>
+            <h3>Safe & Hygienic Water</h3>
+        </div>
+
+        <div class="why-item">
+            <div class="why-icon">▤</div>
+            <h3>Multi-Stage Purification</h3>
+        </div>
+
+        <div class="why-item">
+            <div class="why-icon">✧</div>
+            <h3>Essential Mineral Support</h3>
+        </div>
+
+        <div class="why-item">
+            <div class="why-icon">◇</div>
+            <h3>Reliable Performance</h3>
+        </div>
+
+    </div>
+
+    <a href="#products" class="why-button">
+        Explore Our Products →
+    </a>
+
+</div>
+
 </section>
 
 <section class="section" id="service">
