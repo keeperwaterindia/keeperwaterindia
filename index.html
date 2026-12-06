@@ -2270,6 +2270,132 @@ footer{
   margin: 0;
 }
 
+/* KEEPER PREMIUM DEMO BOOKING */
+.demo-booking-section {
+  padding: 75px 20px;
+  background: linear-gradient(135deg, #f8f3e9, #eee3d2, #faf7f0);
+  text-align: center;
+}
+
+.demo-booking-card {
+  max-width: 680px;
+  margin: auto;
+  padding: 40px;
+  background: linear-gradient(145deg, #fffdf8, #f5ecdf);
+  border: 1px solid #c9a96e;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(73, 51, 35, 0.12);
+}
+
+.demo-eyebrow {
+  color: #a47c3e;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.demo-booking-card h2 {
+  color: #493323;
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.demo-booking-card > p {
+  color: #786654;
+  line-height: 1.7;
+}
+
+#ionizerDemoForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 28px;
+}
+
+#ionizerDemoForm input,
+#ionizerDemoForm select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid #d8c5a4;
+  border-radius: 9px;
+  background: #fff;
+  color: #493323;
+  font-size: 14px;
+}
+
+#ionizerDemoForm button {
+  grid-column: 1 / -1;
+  padding: 16px;
+  border: 1px solid #c9a96e;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #493323, #755335);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* KEEPER FLOATING ACTION BUTTONS */
+
+.keeper-float-whatsapp,
+.keeper-float-call {
+  position: fixed;
+  right: 22px;
+  z-index: 9999;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff !important;
+  text-decoration: none;
+  font-size: 27px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.22);
+  transition: 0.3s ease;
+}
+
+.keeper-float-whatsapp {
+  bottom: 95px;
+  background: #25D366;
+}
+
+.keeper-float-call {
+  bottom: 28px;
+  background: #493323;
+  border: 1px solid #c9a96e;
+}
+
+.keeper-float-whatsapp:hover,
+.keeper-float-call:hover {
+  transform: scale(1.1);
+}
+
+.keeper-float-demo {
+  position: fixed;
+  right: 0;
+  top: 40%;
+  z-index: 9999;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 17px 11px;
+  background: linear-gradient(180deg, #755335, #493323);
+  color: #fff !important;
+  border: 1px solid #c9a96e;
+  border-radius: 0 9px 9px 0;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.2);
+}
+
+.keeper-float-demo:hover {
+  background: #a47c3e;
+}
+
 </style>
 </head>
 
@@ -2289,7 +2415,7 @@ footer{
     <a href="#dealer">Become a Dealer</a>
   </nav>
 
-  <a class="demo" href="#contact">Book a Demo →</a>
+ <a class="demo" href="#demo-booking">Book a Demo →</a>
 </header>
 
 
@@ -3531,6 +3657,47 @@ document.getElementById("dealerEnquiryForm").addEventListener("submit", function
   </div>
 </section>
 
+<section class="demo-booking-section" id="demo-booking">
+  <div class="demo-booking-card">
+    <p class="demo-eyebrow">KEEPER APPLIANCES INDIA</p>
+    <h2>Book Your Ionizer Demo</h2>
+    <p>Experience the benefits of alkaline water with a personal product demonstration.</p>
+
+    <form id="ionizerDemoForm">
+      <input type="text" id="demoName" placeholder="Your Name*" required>
+      <input type="tel" id="demoPhone" placeholder="Mobile Number*" required>
+      <input type="text" id="demoCity" placeholder="City / Location*" required>
+
+      <input type="date" id="demoDate" required>
+
+      <select id="demoTime" required>
+        <option value="">Preferred Time*</option>
+        <option>Morning (10 AM – 1 PM)</option>
+        <option>Afternoon (1 PM – 4 PM)</option>
+        <option>Evening (4 PM – 7 PM)</option>
+      </select>
+
+      <button type="submit">Request Demo →</button>
+    </form>
+  </div>
+</section>
+
+<script>
+document.getElementById("ionizerDemoForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const message =
+    "NEW IONIZER DEMO REQUEST - KEEPER APPLIANCES INDIA\n\n" +
+    "Name: " + document.getElementById("demoName").value.trim() + "\n" +
+    "Mobile: " + document.getElementById("demoPhone").value.trim() + "\n" +
+    "City: " + document.getElementById("demoCity").value.trim() + "\n" +
+    "Preferred Date: " + document.getElementById("demoDate").value + "\n" +
+    "Preferred Time: " + document.getElementById("demoTime").value;
+
+  window.open("https://wa.me/919997209080?text=" + encodeURIComponent(message), "_blank");
+});
+</script>
+
 
 
 <section class="section contact-section" id="contact">
@@ -3797,6 +3964,22 @@ document.addEventListener("DOMContentLoaded", function () {
 }, 5000);
 });
 </script>
+
+<!-- KEEPER FLOATING CONTACT BUTTONS -->
+
+<a href="https://wa.me/919997209080"
+   class="keeper-float-whatsapp"
+   target="_blank"
+   aria-label="Chat on WhatsApp">◉</a>
+
+<a href="tel:+919760438595"
+   class="keeper-float-call"
+   aria-label="Call KEEPER">☎</a>
+
+<a href="#demo-booking"
+   class="keeper-float-demo">
+  Book Your Ionizer Demo
+</a>
 
 </body>
 </html>
