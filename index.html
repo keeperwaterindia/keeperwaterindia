@@ -2626,12 +2626,42 @@ footer{
   padding: 14px 17px !important;
   font-size: 15px !important;
 }
+/* KEEPER HEADER MENU BUTTON */
+
+.keeper-menu-toggle {
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    border: 1px solid #c9a96e;
+    border-radius: 8px;
+    background: #493323;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.keeper-menu-toggle span {
+    display: block;
+    width: 21px;
+    height: 2px;
+    background: #e5c27a;
+    border-radius: 3px;
+}
 </style>
 </head>
 
 <body>
 
 <header>
+  <button class="keeper-menu-toggle" id="keeperMenuToggle" type="button" aria-label="Open Menu">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
   <a href="#" class="logo">
    <img src="keeper-logo.jpeg" alt="KEEPER Choice of Every Home" style="width:190px;height:auto;display:block;">
   </a>
