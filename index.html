@@ -4610,6 +4610,38 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 /* ===== END KEEPER FAQ FUNCTIONALITY ===== */
+  /* KEEPER MENU BUTTON FUNCTIONALITY */
+
+const keeperMenuToggle = document.getElementById("keeperMenuToggle");
+const keeperNavigation = document.querySelector("header nav");
+
+if (keeperMenuToggle && keeperNavigation) {
+
+  keeperMenuToggle.addEventListener("click", function () {
+
+    const isOpen = keeperNavigation.classList.toggle("keeper-menu-open");
+
+    keeperMenuToggle.setAttribute("aria-expanded", isOpen);
+
+    if (isOpen) {
+      keeperNavigation.style.display = "flex";
+      keeperNavigation.style.flexDirection = "column";
+      keeperNavigation.style.position = "absolute";
+      keeperNavigation.style.top = "100%";
+      keeperNavigation.style.left = "0";
+      keeperNavigation.style.width = "100%";
+      keeperNavigation.style.background = "#fffaf2";
+      keeperNavigation.style.padding = "20px";
+      keeperNavigation.style.zIndex = "9999";
+      keeperNavigation.style.gap = "20px";
+      keeperNavigation.style.boxSizing = "border-box";
+    } else {
+      keeperNavigation.removeAttribute("style");
+    }
+
+  });
+
+}
 </script>
 </body>
 </html>
