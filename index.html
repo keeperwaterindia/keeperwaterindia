@@ -2032,19 +2032,25 @@ footer{
   box-shadow: none;
 }
 
+
 .dealer-products img {
   width: 100%;
   height: 220px;
   object-fit: contain;
-  padding: 5px;
+  padding: 14px;
   box-sizing: border-box;
-  filter: drop-shadow(0 10px 8px rgba(65, 35, 12, .18));
-  transition: transform .3s ease;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(170, 125, 55, 0.28);
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(65, 35, 12, 0.10);
+  transition: transform .3s ease, box-shadow .3s ease;
 }
 
 .dealer-products img:hover {
-  transform: translateY(-8px) scale(1.04);
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(65, 35, 12, 0.18);
 }
+
 
 .dealer-form-card {
   background: rgba(255,250,241,.96);
