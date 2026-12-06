@@ -2665,15 +2665,20 @@ footer{
   <a href="#" class="logo">
    <img src="keeper-logo.jpeg" alt="KEEPER Choice of Every Home" style="width:190px;height:auto;display:block;">
   </a>
+  
+<nav class="keeper-main-nav">
+  <a href="#">Home</a>
+  <a href="#products">Products</a>
+  <a href="#water-science">Water Science & Knowledge</a>
+  <a href="#technology">Technology & Science</a>
+  <a href="#project">Project</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#certificates">Certificates & Awards</a>
+  <a href="#about">About Keeper</a>
+  <a href="#keeper-faq">FAQ</a>
+  <a href="#contact">Contact Us</a>
+</nav>
 
-  <nav>
-    <a href="#">Home</a>
-    <a href="#products">Products</a>
-    <a href="#technology">Technology</a>
-    <a href="#service">Service & Support</a>
-    <a href="#about">About Us</a>
-    <a href="#dealer">Become a Dealer</a>
-  </nav>
 
  <a class="demo" href="demo-booking.html">Book a Demo →</a>
 </header>
@@ -4610,38 +4615,62 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 /* ===== END KEEPER FAQ FUNCTIONALITY ===== */
-  /* KEEPER MENU BUTTON FUNCTIONALITY */
+ 
+/* KEEPER PREMIUM DROPDOWN MENU */
 
 const keeperMenuToggle = document.getElementById("keeperMenuToggle");
-const keeperNavigation = document.querySelector("header nav");
+const keeperHeader = keeperMenuToggle?.closest("header");
+const keeperNavigation = keeperHeader?.querySelector("nav");
 
-if (keeperMenuToggle && keeperNavigation) {
+if (keeperMenuToggle && keeperHeader && keeperNavigation) {
+  keeperHeader.style.position = "relative";
 
   keeperMenuToggle.addEventListener("click", function () {
-
     const isOpen = keeperNavigation.classList.toggle("keeper-menu-open");
 
     keeperMenuToggle.setAttribute("aria-expanded", isOpen);
 
     if (isOpen) {
-      keeperNavigation.style.display = "flex";
-      keeperNavigation.style.flexDirection = "column";
-      keeperNavigation.style.position = "absolute";
-      keeperNavigation.style.top = "100%";
-      keeperNavigation.style.left = "0";
-      keeperNavigation.style.width = "100%";
-      keeperNavigation.style.background = "#fffaf2";
-      keeperNavigation.style.padding = "20px";
-      keeperNavigation.style.zIndex = "9999";
-      keeperNavigation.style.gap = "20px";
-      keeperNavigation.style.boxSizing = "border-box";
+      Object.assign(keeperNavigation.style, {
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "stretch",
+        position: "absolute",
+        top: "calc(100% + 10px)",
+        left: "18px",
+        width: "280px",
+        maxWidth: "calc(100vw - 36px)",
+        padding: "10px",
+        gap: "0",
+        background: "#fffaf2",
+        border: "1px solid #c9a96e",
+        borderRadius: "12px",
+        boxShadow: "0 12px 30px rgba(40, 25, 15, 0.20)",
+        zIndex: "99999",
+        boxSizing: "border-box"
+      });
+
+      keeperNavigation.querySelectorAll("a").forEach(function (link) {
+        Object.assign(link.style, {
+          display: "block",
+          padding: "13px 15px",
+          color: "#493323",
+          textDecoration: "none",
+          borderBottom: "1px solid rgba(150,110,55,.18)",
+          fontWeight: "600",
+          textAlign: "left"
+        });
+      });
+
     } else {
       keeperNavigation.removeAttribute("style");
+      keeperNavigation.querySelectorAll("a").forEach(function (link) {
+        link.removeAttribute("style");
+      });
     }
-
   });
-
 }
+
 </script>
 </body>
 </html>
