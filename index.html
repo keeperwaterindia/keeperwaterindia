@@ -2202,6 +2202,74 @@ footer{
 }
 
 
+/* KEEPER PREMIUM FOOTER */
+.keeper-footer {
+  background: linear-gradient(135deg, #2d1c13, #493323, #24160f);
+  color: #f8f1e6;
+  padding: 65px 5% 20px;
+  border-top: 3px solid #c9a96e;
+}
+
+.footer-container {
+  max-width: 1450px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.4fr;
+  gap: 40px;
+}
+
+.footer-column h3 {
+  color: #e2c48b;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+.footer-column h4 {
+  color: #e2c48b;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.footer-column p {
+  color: #e5d9c9;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.footer-column a {
+  display: block;
+  color: #eee4d7;
+  text-decoration: none;
+  margin: 12px 0;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: #e2c48b;
+  padding-left: 5px;
+}
+
+.footer-tagline {
+  color: #e2c48b !important;
+  font-weight: 600;
+  margin-top: 18px;
+}
+
+.footer-bottom {
+  max-width: 1450px;
+  margin: 45px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(226, 196, 139, 0.35);
+  text-align: center;
+}
+
+.footer-bottom p {
+  color: #d5c5b1;
+  font-size: 13px;
+  margin: 0;
+}
+
 </style>
 </head>
 
@@ -3503,11 +3571,48 @@ document.getElementById("dealerEnquiryForm").addEventListener("submit", function
 </section>
 
 
-<footer>
-  <h3>KEEPER APPLIANCES INDIA</h3>
-  <p style="color:#ddd;margin-top:10px">Choice of Every Home</p>
-  <p style="color:#aaa;margin-top:15px">© 2026 KEEPER APPLIANCES INDIA. All Rights Reserved.</p>
+
+<footer class="keeper-footer">
+  <div class="footer-container">
+
+    <div class="footer-column footer-about">
+      <h3>KEEPER APPLIANCES INDIA</h3>
+      <p>Bringing reliable and innovative water purification solutions to every home since 2007.</p>
+      <p class="footer-tagline">Choice of Every Home</p>
+    </div>
+
+    <div class="footer-column">
+      <h4>Quick Links</h4>
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact Us</a>
+      <a href="#dealer">Become a Dealer</a>
+    </div>
+
+    <div class="footer-column">
+      <h4>Our Products</h4>
+      <a href="ionizer-models.html">Alkaline Ionizers</a>
+      <a href="#products">RO Water Purifiers</a>
+      <a href="#products">Commercial Systems</a>
+      <a href="#products">Water Solutions</a>
+    </div>
+
+    <div class="footer-column">
+      <h4>Contact Information</h4>
+      <a href="tel:+919997209080">+91 99972 09080</a>
+      <a href="tel:+919760438595">+91 97604 38595</a>
+      <a href="tel:+919759582111">+91 97595 82111</a>
+      <a href="mailto:kj.keeper@gmail.com">kj.keeper@gmail.com</a>
+      <p>U.S. Nagar, Khatima, Uttarakhand – 262308</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 KEEPER APPLIANCES INDIA. All Rights Reserved.</p>
+  </div>
 </footer>
+
 
 <script>
 
