@@ -2110,72 +2110,97 @@ footer{
   background: #a66a18;
 }
 
-/* PREMIUM CONTACT US SECTION */
+
+/* KEEPER PREMIUM CONTACT SECTION */
 .contact-section {
-  padding: 75px 20px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 85px 5%;
   text-align: center;
-  background: linear-gradient(135deg, #f8f5ef, #ffffff, #f3eee5);
+  background: linear-gradient(135deg, #f8f3e9, #eee3d2, #faf7f0);
+  color: #493323;
 }
 
 .contact-section h2 {
-  color: #173b5e;
-  font-size: 36px;
+  color: #493323;
+  font-size: 38px;
   font-weight: 700;
   margin-bottom: 12px;
 }
 
 .contact-section > p {
-  color: #666;
+  color: #786654;
   font-size: 16px;
-  margin-bottom: 35px;
+  margin: 15px 0 35px;
 }
 
 .contact-details {
-  max-width: 650px;
+  max-width: 1000px;
   margin: 35px auto 0;
-  padding: 35px 25px;
-  background: #ffffff;
-  border: 1px solid #d8bd83;
-  border-radius: 16px;
-  box-shadow: 0 12px 35px rgba(20, 45, 70, 0.10);
+  padding: 42px 35px;
+  background: linear-gradient(145deg, #fffdf8, #f5ecdf);
+  border: 1px solid #c9a96e;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(73, 51, 35, 0.12);
 }
 
 .contact-details h3 {
-  color: #173b5e;
-  font-size: 25px;
-  margin-bottom: 12px;
+  color: #493323;
+  font-size: 27px;
+  margin-bottom: 14px;
 }
 
 .contact-details p {
-  color: #555;
-  line-height: 1.7;
+  color: #75624f;
+  font-size: 16px;
+  line-height: 1.8;
   margin: 12px 0;
 }
 
+.contact-phones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 28px 0;
+}
+
+.contact-phones p {
+  margin: 0;
+  padding: 13px 22px;
+  background: #fff;
+  border: 1px solid #d7bd8b;
+  border-radius: 40px;
+  box-shadow: 0 5px 15px rgba(73, 51, 35, 0.06);
+}
+
 .contact-details a {
-  color: #173b5e;
+  color: #63452d;
   text-decoration: none;
   font-weight: 600;
 }
 
 .contact-details a:hover {
-  color: #b18a42;
+  color: #a47c3e;
 }
 
 .contact-map-button {
   display: inline-block;
-  margin-top: 20px;
-  padding: 13px 28px;
+  margin-top: 24px;
+  padding: 15px 34px;
   color: #fff !important;
-  background: #173b5e;
-  border: 1px solid #c5a15c;
-  border-radius: 7px;
+  background: linear-gradient(135deg, #493323, #755335);
+  border: 1px solid #c9a96e;
+  border-radius: 40px;
+  box-shadow: 0 7px 18px rgba(73, 51, 35, 0.18);
   transition: 0.3s ease;
 }
 
 .contact-map-button:hover {
-  background: #b18a42;
+  background: #a47c3e;
+  transform: translateY(-2px);
 }
+
 
 </style>
 </head>
@@ -3462,6 +3487,18 @@ document.getElementById("dealerEnquiryForm").addEventListener("submit", function
        target="_blank" rel="noopener">
       Get Directions
     </a>
+    
+<div class="contact-map">
+  <iframe
+    src="https://www.google.com/maps?q=KEEPER%20OFFICE,%20Khatima,%20Uttarakhand%20262308&output=embed"
+    width="100%"
+    height="400"
+    style="border:0;"
+    allowfullscreen
+    loading="lazy">
+  </iframe>
+</div>
+
   </div>
 </section>
 
