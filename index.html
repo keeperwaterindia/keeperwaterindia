@@ -2396,6 +2396,190 @@ footer{
   background: #a47c3e;
 }
 
+/* ===== KEEPER FAQ SECTION ===== */
+
+.faq-section {
+  position: relative;
+  width: 100%;
+  padding: 65px 4%;
+  box-sizing: border-box;
+  background:
+    url("keeper-faq-background.jpeg")
+    center center / cover no-repeat;
+  color: #382217;
+  overflow: hidden;
+}
+
+.faq-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.faq-eyebrow {
+  color: #8b6737;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+.faq-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 44px;
+  color: #382217;
+  margin: 0 0 12px;
+}
+
+.faq-heading h2 span {
+  color: #ad8039;
+}
+
+.faq-heading p {
+  font-size: 16px;
+  color: #665345;
+  line-height: 1.6;
+}
+
+.faq-categories {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  max-width: 1150px;
+  margin: 30px auto 40px;
+}
+
+.faq-category {
+  padding: 17px 10px;
+  border: 1px solid rgba(150,110,55,.25);
+  border-radius: 14px;
+  background: rgba(255,250,242,.85);
+  color: #493323;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(70,40,15,.08);
+}
+
+.faq-category.active {
+  background: linear-gradient(135deg,#493323,#795334);
+  color: #fff;
+  border-color: #c9a96e;
+}
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 22px;
+  max-width: 1450px;
+  margin: auto;
+  align-items: start;
+}
+
+.faq-support-card {
+  padding: 28px 22px;
+  min-height: 390px;
+  border: 1px solid #c9a96e;
+  border-radius: 18px;
+  background: rgba(255,250,242,.82);
+  box-shadow: 0 8px 25px rgba(70,40,15,.10);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.faq-support-card h3 {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  line-height: 1.3;
+  margin: 0 0 18px;
+}
+
+.faq-support-card p {
+  color: #665345;
+  line-height: 1.7;
+}
+
+.faq-support-card a {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 13px 16px;
+  border-radius: 30px;
+  background: #493323;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  font-weight: 700;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.faq-item {
+  border: 1px solid rgba(150,110,55,.25);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255,252,247,.88);
+  box-shadow: 0 4px 12px rgba(70,40,15,.07);
+}
+
+.faq-question {
+  width: 100%;
+  padding: 17px 20px;
+  border: none;
+  background: transparent;
+  color: #382217;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.faq-question span {
+  font-size: 24px;
+  color: #795334;
+}
+
+.faq-item.open .faq-question {
+  background: linear-gradient(135deg,#493323,#795334);
+  color: #fff;
+}
+
+.faq-item.open .faq-question span {
+  color: #fff;
+}
+
+.faq-answer {
+  display: none;
+  padding: 18px 22px;
+  color: #493323;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.faq-item.open .faq-answer {
+  display: block;
+}
+
+.faq-load-more {
+  display: block;
+  margin: 25px auto 0;
+  padding: 13px 35px;
+  border: 1px solid #795334;
+  border-radius: 30px;
+  background: rgba(255,250,242,.8);
+  color: #493323;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 </style>
 </head>
 
@@ -3278,8 +3462,398 @@ style="position:absolute;right:20px;top:50%;transform:translateY(-50%);z-index:2
 .keeper-about-grid > .keeper-leadership-card {
   grid-column: 1 / -1 !important;
 }
+  
+/* KEEPER PREMIUM FAQ DESIGN */
+.keeper-faq-section {
+    position: relative;
+    width: 100%;
+    padding: 65px 4%;
+    box-sizing: border-box;
+    background:
+        linear-gradient(rgba(255,250,242,.18), rgba(255,250,242,.18)),
+        url("keeper-faq-background.jpeg") center center / cover no-repeat;
+    overflow: hidden;
+}
+
+.keeper-faq-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.keeper-faq-heading .eyebrow {
+    color: #79572d;
+    letter-spacing: 5px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.keeper-faq-heading h2 {
+    color: #392215;
+    font-family: Georgia, serif;
+    font-size: 48px;
+    margin: 15px 0;
+}
+
+.keeper-faq-heading h2 span {
+    color: #ad813b;
+}
+
+.keeper-faq-heading p {
+    color: #55483d;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.keeper-faq-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    max-width: 1250px;
+    margin: 30px auto 55px;
+}
+
+.keeper-faq-tab {
+    padding: 17px 10px;
+    text-align: center;
+    border: 1px solid rgba(160,120,65,.22);
+    border-radius: 15px;
+    background: rgba(255,255,255,.48);
+    color: #432b1c;
+    font-weight: 600;
+}
+
+.keeper-faq-tab.active {
+    background: linear-gradient(135deg,#382114,#76502e);
+    color: white;
+    box-shadow: 0 7px 18px rgba(75,43,20,.2);
+}
+
+.keeper-faq-layout {
+    display: grid;
+    grid-template-columns: .72fr 2fr;
+    gap: 22px;
+    max-width: 1450px;
+    margin: auto;
+    align-items: stretch;
+}
+
+.keeper-faq-glass-panel {
+    min-height: 650px;
+    border-radius: 20px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: rgba(255,255,255,.28);
+    border: 1px solid rgba(165,125,75,.22);
+    box-shadow: 0 8px 25px rgba(65,40,20,.08);
+}
+
+.keeper-faq-glass-panel h3 {
+    color: #432719;
+    font-family: Georgia,serif;
+    font-size: 29px;
+    line-height: 1.25;
+}
+
+.keeper-faq-glass-panel p {
+    color: #59483a;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+.keeper-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.keeper-faq-item {
+    background: rgba(255,255,255,.76);
+    border: 1px solid rgba(150,110,65,.24);
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(70,40,15,.06);
+}
+
+.keeper-faq-item summary {
+    padding: 17px 21px;
+    cursor: pointer;
+    color: #432719;
+    font-size: 17px;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.keeper-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.keeper-faq-item summary::after {
+    content: "+";
+    color: #986b31;
+    font-size: 23px;
+}
+
+.keeper-faq-item[open] summary {
+    background: linear-gradient(100deg,#4a2b19,#79502c);
+    color: white;
+}
+
+.keeper-faq-item[open] summary::after {
+    content: "−";
+    color: white;
+}
+
+.keeper-faq-answer {
+    padding: 18px 22px;
+    color: #40372f;
+    font-size: 16px;
+    line-height: 1.75;
+    border-top: 1px solid rgba(160,120,65,.18);
+}
+
+.keeper-faq-more {
+    display: block;
+    margin: 25px auto 0;
+    padding: 13px 32px;
+    border: 1px solid #75502e;
+    border-radius: 30px;
+    background: rgba(255,255,255,.5);
+    color: #432719;
+    font-weight: 600;
+    cursor: pointer;
+}
+
 </style>
 </style>
+
+<!-- KEEPER FAQ SECTION -->
+<section class="keeper-faq-section" id="keeper-faq">
+
+    <div class="keeper-faq-heading">
+        <div class="eyebrow">KEEPER APPLIANCES INDIA</div>
+        <h2>Frequently Asked <span>Questions</span></h2>
+        <p>Find quick answers to common questions about drinking water,<br>
+        water ionizers and alkaline water.</p>
+    </div>
+
+    <div class="keeper-faq-tabs">
+        <div class="keeper-faq-tab active">▦ All Questions</div>
+        <div class="keeper-faq-tab">♧ Water Quality</div>
+        <div class="keeper-faq-tab">✧ Ionized Water</div>
+        <div class="keeper-faq-tab">⚙ Technology</div>
+        <div class="keeper-faq-tab">🛒 Buying Guide</div>
+    </div>
+
+    <div class="keeper-faq-layout">
+
+        <div class="keeper-faq-glass-panel">
+            <h3>Have a Question About Our Products?</h3>
+            <p>Get expert guidance on water ionizers, RO systems and water quality.</p>
+            <a href="https://wa.me/919997209080"
+               style="display:inline-block;background:#4a2b19;color:white;padding:13px 18px;border-radius:30px;text-decoration:none;font-weight:600;">
+                Chat with Our Expert →
+            </a>
+        </div>
+
+        <div class="keeper-faq-list">
+
+            <details class="keeper-faq-item" open>
+                <summary>Why the Quality of drinking water is deteriorating?</summary>
+                <div class="keeper-faq-answer">
+                    Our water sources are increasingly getting polluted. As a result the water we get is full of impurities and not fit for drinking.<br><br>
+                    River water gets contaminated due to sewage disposal, industrial pollutants, washing, bathing, livestock bathing, garbage disposal, etc.<br><br>
+                    Groundwater has also deteriorated due to excessive use of pesticides and insecticides in agriculture, which seep into groundwater and rivers. Decreasing groundwater levels attract natural contaminants such as Arsenic, Fluoride, Lead and Heavy Metals, which make the water hard.<br><br>
+                    Municipal water is not well purified as outdated methods like chlorination and filtration are used. Rusty pipes and unclean overhead tanks also make water polluted and a breeding ground for bacteria and viruses.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>What types of harmful impurities are found in drinking water?</summary>
+                <div class="keeper-faq-answer">
+                    Impurities found in drinking water can be broadly classified into:<br><br>
+                    a) Suspended impurities such as mud, dust, sand, bacteria, viruses, cysts, etc.<br><br>
+                    b) Dissolved impurities that become soluble in water such as:<br><br>
+                    Pesticides (commonly found in borewell water)<br><br>
+                    Arsenic and Fluoride (found in groundwater)<br><br>
+                    Heavy metal salts like mercury, lead, copper and cadmium (from industrial wastes).
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>Why is it essential to remove dissolved impurities from drinking water?</summary>
+                <div class="keeper-faq-answer">
+                    Dissolved impurities such as pesticides, rust, heavy metals, arsenic and fluoride are harmful to our health. They may cause serious diseases and also spoil the taste of water. When these dissolved impurities are removed, the water becomes cleaner and better tasting.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>What types of technologies are available for purifying water?</summary>
+                <div class="keeper-faq-answer">
+                    The most commonly used methods of purification are Chlorination, Boiling, Ultra Filtration (UF), Ultra Violet (UV) Disinfection and Reverse Osmosis (RO) Purification.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>Why Boiling alone does not make water fully safe for drinking?</summary>
+                <div class="keeper-faq-answer">
+                    Boiling kills bacteria and viruses but does not remove harmful dissolved impurities such as pesticides, rust, heavy metals, arsenic and fluoride. Dissolved impurities cannot be removed from water by boiling alone.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>Why should I care about the quality of my drinking water?</summary>
+                <div class="keeper-faq-answer">
+                    Most available drinking water today may be contaminated due to pollution, pesticides and poor supply systems. Clean drinking water is important for everyday hydration and overall health.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>How can I check if my drinking water has the right properties?</summary>
+                <div class="keeper-faq-answer">
+                    You should monitor parameters like pH level, Oxidation-Reduction Potential (ORP) and TDS regularly. Simple test kits and instruments are available, or you may contact KEEPER for a water check-up.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>How soon can I notice the benefits of ionized water?</summary>
+                <div class="keeper-faq-answer">
+                    From day one, your body begins to respond. Individual experiences may vary depending on hydration habits and other factors.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>Is ionized water similar to natural healing waters like Sahastradhara or Gangotri?</summary>
+                <div class="keeper-faq-answer">
+                    Natural spring waters such as Sahastradhara, Bhimkund, Gangotri and Badrinath Tap Kund are known for their natural mineral characteristics. KEEPER water ionizers use electrolysis to produce different water streams.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>Can a healthy person also benefit from ionized water?</summary>
+                <div class="keeper-faq-answer">
+                    A healthy person can also use a water ionizer as part of their daily water routine. However, ionized water should not be considered a treatment or replacement for medical care.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>How much ionized water should I drink daily?</summary>
+                <div class="keeper-faq-answer">
+                    Daily water requirements vary with body weight, activity, climate and health conditions. An 80 kg person should not automatically assume that 4 litres is necessary. Follow your body's needs and medical advice.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>How long can ionized water be stored?</summary>
+                <div class="keeper-faq-answer">
+                    For best freshness, drink ionized water soon after production. If storing it, use a clean, closed container and follow the manufacturer's instructions.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>Will I face problems drinking outside water after getting used to ionized water?</summary>
+                <div class="keeper-faq-answer">
+                    No. You can drink safe drinking water from other sources too. The taste may feel different depending on the water source and its mineral content.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>What exactly is Ionized Water?</summary>
+                <div class="keeper-faq-answer">
+                    Ionized water is water processed through electrolysis using platinum-coated titanium plates. The process separates water into different streams, including alkaline and acidic water.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>What is Micro-Clustered Water?</summary>
+                <div class="keeper-faq-answer">
+                    It means water molecules are described as being arranged in smaller clusters. Claims about enhanced cell penetration, detoxification and nutrient absorption are not established benefits of ordinary drinking water.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>What is Alkaline Water?</summary>
+                <div class="keeper-faq-answer">
+                    Water with a pH above 7 is considered alkaline. KEEPER ionizers produce alkaline water through electrolysis.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>What should I check before buying a Water Ionizer?</summary>
+                <div class="keeper-faq-answer">
+                    Before investing, check these points:<br><br>
+                    Ensure platinum-coated titanium plates.<br>
+                    Verify the brand's registration and product certifications.<br>
+                    Avoid devices that use chemicals for pH adjustment.<br>
+                    Prefer brands with OEM manufacturing, warranty and after-sales service.<br><br>
+                    KEEPER is a Make in India registered brand.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>Do I need an RO system along with an Ionizer?</summary>
+                <div class="keeper-faq-answer">
+                    It depends on your source water quality and test results. If the water contains excessive dissolved contaminants, suitable treatment such as RO may be required before ionization.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>What should be the ideal input TDS for the Ionizer?</summary>
+                <div class="keeper-faq-answer">
+                    The suitable input TDS depends on the ionizer model and water composition. Check the manufacturer's specifications before installation.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>Why do we need Water Ionizers in today's time?</summary>
+                <div class="keeper-faq-answer">
+                    Water ionizers use electrolysis to produce water streams with different pH levels. They offer an additional water-treatment option for households, depending on their water quality needs.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>What is Hydrogen Water?</summary>
+                <div class="keeper-faq-answer">
+                    Hydrogen-rich water contains dissolved molecular hydrogen (H₂). Research into its possible health effects is ongoing, and more evidence is needed to establish specific benefits.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>What is a Water Ionizer?</summary>
+                <div class="keeper-faq-answer">
+                    A water ionizer is a device with electrodes, commonly platinum-coated titanium plates, that uses electrolysis to produce alkaline and acidic water streams.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>What is Antioxidant Water?</summary>
+                <div class="keeper-faq-answer">
+                    The term antioxidant water is commonly used for water marketed with properties such as dissolved hydrogen or a negative ORP. Health benefits from these properties are still being researched.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>Are there any side effects of drinking ionized water?</summary>
+                <div class="keeper-faq-answer">
+                    Suitability depends on the water produced, its pH and the individual's health. Follow the product instructions and consult a healthcare professional if you have a medical condition or concerns.
+                </div>
+            </details>
+
+            <details class="keeper-faq-item">
+                <summary>Are there any precautions for drinking ionized water?</summary>
+                <div class="keeper-faq-answer">
+                    Follow the ionizer manufacturer's usage instructions. Do not use strongly acidic or strongly alkaline output as drinking water unless specifically advised by the manufacturer and a qualified professional.
+                </div>
+            </details>
+
+        </div>
+    </div>
+</section>
+<!-- END KEEPER FAQ SECTION -->
 
 <!-- HERO -->
 <div class="keeper-about-hero">
@@ -3657,6 +4231,104 @@ document.getElementById("dealerEnquiryForm").addEventListener("submit", function
   </div>
 </section>
 
+<!-- KEEPER FAQ SECTION -->
+
+<section class="faq-section" id="faq">
+
+  <div class="faq-heading">
+    <div class="faq-eyebrow">KEEPER APPLIANCES INDIA</div>
+    <h2>Frequently Asked <span>Questions</span></h2>
+    <p>Find quick answers to common questions about drinking water,<br>
+    water ionizers and alkaline water.</p>
+  </div>
+
+  <div class="faq-categories">
+    <button class="faq-category active" type="button">All Questions</button>
+    <button class="faq-category" type="button">Water Quality</button>
+    <button class="faq-category" type="button">Ionized Water</button>
+    <button class="faq-category" type="button">Technology</button>
+    <button class="faq-category" type="button">Buying Guide</button>
+  </div>
+
+  <div class="faq-layout">
+
+    <div class="faq-support-card">
+      <h3>Have a Question About Our Products?</h3>
+      <p>Get expert guidance on water ionizers, RO systems and water quality.</p>
+      <a href="https://wa.me/919997209080" target="_blank">
+        Chat with Our Expert →
+      </a>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item open">
+        <button class="faq-question" type="button">
+          Why the Quality of drinking water is deteriorating?
+          <span>−</span>
+        </button>
+        <div class="faq-answer">
+          <p>Our water sources are increasingly getting polluted. As a result the water we get is full of impurities and not fit for drinking.</p>
+
+          <p>River water gets contaminated due to sewage disposal, industrial pollutants, washing, bathing, livestock bathing, garbage disposal, etc.</p>
+
+          <p>Groundwater has also deteriorated due to excessive use of pesticides and insecticides in agriculture, which seep into the groundwater and rivers. Decreasing levels of groundwater also attract natural contaminants such as Arsenic, Fluoride, Lead, Heavy Metals, which make the water hard.</p>
+
+          <p>Municipal water is not well purified as outdated methods like chlorination and filtration are used. Rusty pipes and unclean overhead tanks also make the water polluted and a breeding ground for bacteria and viruses.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button">
+          What types of harmful impurities are found in drinking water?
+          <span>+</span>
+        </button>
+        <div class="faq-answer"></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button">
+          Why it is essential to remove dissolved impurities from drinking water?
+          <span>+</span>
+        </button>
+        <div class="faq-answer"></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button">
+          What types of technologies are available for purifying water?
+          <span>+</span>
+        </button>
+        <div class="faq-answer"></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button">
+          Why Boiling alone does not make water fully safe for drinking?
+          <span>+</span>
+        </button>
+        <div class="faq-answer"></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button">
+          Why should I care about the quality of my drinking water?
+          <span>+</span>
+        </button>
+        <div class="faq-answer"></div>
+      </div>
+
+      <button class="faq-load-more" type="button">
+        Load More Questions ↓
+      </button>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- END KEEPER FAQ SECTION -->
+
 <section class="section contact-section" id="contact">
   <h2>Contact Us</h2>
   <div class="gold-line"></div>
@@ -3947,6 +4619,53 @@ document.addEventListener("DOMContentLoaded", function () {
    class="keeper-float-demo">
   Book Your Ionizer Demo
 </a>
+
+/* KEEPER FAQ ACCORDION */
+
+document.querySelectorAll(".faq-question").forEach(function(button) {
+
+  button.addEventListener("click", function() {
+
+    const currentItem = button.closest(".faq-item");
+    const isAlreadyOpen = currentItem.classList.contains("open");
+
+    document.querySelectorAll(".faq-item").forEach(function(item) {
+      item.classList.remove("open");
+      const icon = item.querySelector(".faq-question span");
+      if (icon) icon.textContent = "+";
+    });
+
+    if (!isAlreadyOpen) {
+      currentItem.classList.add("open");
+      const icon = button.querySelector("span");
+      if (icon) icon.textContent = "−";
+    }
+
+  });
+
+});
+
+/* FAQ CATEGORY FILTER */
+
+const faqCategories = document.querySelectorAll(".faq-category");
+
+faqCategories.forEach(function(category, index) {
+  category.addEventListener("click", function() {
+
+    faqCategories.forEach(function(btn) {
+      btn.classList.remove("active");
+    });
+
+    category.classList.add("active");
+
+    document.querySelectorAll(".faq-item").forEach(function(item, itemIndex) {
+      item.style.display = index === 0 || itemIndex % 5 === index - 1
+        ? "block"
+        : "none";
+    });
+
+  });
+});
 
 </body>
 </html>
