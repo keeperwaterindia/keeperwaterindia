@@ -2597,7 +2597,35 @@ footer{
     background: #493323;
     color: white;
 }
+/* FAQ THREE COLUMN LAYOUT FIX */
 
+.faq-layout {
+  display: grid !important;
+  grid-template-columns: 250px 230px minmax(0, 1fr) !important;
+  gap: 18px !important;
+  max-width: 1450px;
+  margin: auto;
+  align-items: center;
+}
+
+.faq-support-card {
+  grid-column: 2;
+  width: 100%;
+  min-height: 330px !important;
+  padding: 20px 18px !important;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.faq-list {
+  grid-column: 3;
+  min-width: 0;
+}
+
+.faq-question {
+  padding: 14px 17px !important;
+  font-size: 15px !important;
+}
 </style>
 </head>
 
