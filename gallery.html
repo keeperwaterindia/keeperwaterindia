@@ -4,268 +4,421 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Photo Gallery | KEEPER</title>
+<title>KEEPER | Photo Gallery</title>
 
 <style>
 *{box-sizing:border-box}
-body{
+
+html,body{
  margin:0;
- font-family:Arial,sans-serif;
- color:#fff;
- background:#24170f url('photo-gallery-bg.png') center center/cover fixed no-repeat;
- min-height:100vh;
+ min-height:100%;
+ font-family:Georgia,serif;
 }
-.page-overlay{
- position:fixed;
- inset:0;
- background:rgba(25,14,8,.36);
- z-index:-1;
+
+body{
+ background:#f5ead8 url('photo-gallery-bg.png') center center/cover fixed no-repeat;
+ color:#492b18;
 }
+
 .back-button{
- position:fixed;top:18px;left:18px;z-index:20;
- background:#4a291a;color:#f3d28d;
- border:1px solid #c49a50;padding:11px 19px;
- border-radius:25px;text-decoration:none;font-size:14px;
+ position:fixed;
+ top:18px;
+ left:20px;
+ z-index:100;
+ padding:10px 20px;
+ border-radius:30px;
+ background:#492b18;
+ color:#f8d995;
+ border:1px solid #d5aa59;
+ text-decoration:none;
+ font:600 14px Arial;
+ box-shadow:0 3px 10px #492b1840;
 }
-.gallery-header{text-align:center;padding:35px 15px 25px}
-.gallery-logo{width:145px;height:85px;object-fit:contain;margin-bottom:12px}
-.gallery-header h1{
- color:#f0cf8b;font-size:36px;letter-spacing:4px;margin:5px 0 12px;
- text-shadow:0 2px 8px #000;
+
+.gallery{
+ min-height:100vh;
+ position:relative;
+ overflow:hidden;
 }
-.gallery-header p{color:#fff0d4;letter-spacing:1px}
-.gold-line{width:90px;height:2px;background:#d5ad62;margin:18px auto}
-.gallery-container{max-width:1250px;margin:auto;padding:10px 25px 65px}
-.category-section{margin:35px 0 48px}
+
+.slide{
+ display:none;
+ min-height:100vh;
+ padding:28px 5% 85px;
+ animation:slideFade .7s ease;
+}
+
+.slide.active{
+ display:flex;
+ flex-direction:column;
+}
+
+@keyframes slideFade{
+ from{opacity:0;transform:translateX(20px)}
+ to{opacity:1;transform:translateX(0)}
+}
+
+.gallery-header{
+ text-align:center;
+ margin:0 auto 25px;
+ width:100%;
+}
+
+.gallery-logo{
+ width:180px;
+ height:78px;
+ object-fit:contain;
+}
+
+.gallery-title{
+ font-size:clamp(35px,4.5vw,55px);
+ margin:3px 0 12px;
+ color:#492b18;
+ font-weight:bold;
+ letter-spacing:1px;
+ text-shadow:0 2px 3px #fff8;
+}
+
 .category-title{
- color:#f1cf8b;font-size:23px;margin:0 0 20px;
- padding-bottom:12px;border-bottom:1px solid #d2ad70;
- text-shadow:0 2px 5px #000;
+ display:inline-block;
+ padding:11px 45px;
+ background:linear-gradient(90deg,#bd842b,#f5d78e,#bd842b);
+ color:#482a16;
+ font-size:clamp(19px,2.4vw,28px);
+ font-weight:bold;
+ box-shadow:0 4px 10px #79501c45;
 }
-.slider-wrap{position:relative;padding:0 42px}
-.photo-track{
- display:flex;gap:18px;overflow:hidden;
- scroll-behavior:smooth;padding:8px 3px 18px;
+
+.gold-line{
+ width:180px;
+ height:2px;
+ background:#bd8a38;
+ margin:15px auto 0;
 }
+
+.photo-grid{
+ width:100%;
+ max-width:1350px;
+ margin:0 auto;
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:18px;
+}
+
 .photo-card{
- flex:0 0 calc((100% - 36px)/3);
- min-width:0;overflow:hidden;
- border:1px solid rgba(231,195,130,.8);
+ padding:6px;
+ background:rgba(255,249,237,.60);
+ border:2px solid #c89a4e;
+ border-radius:16px;
+ box-shadow:0 5px 15px #54351d30;
+ overflow:hidden;
+}
+
+.photo-card img{
+ display:block;
+ width:100%;
+ height:clamp(170px,25vh,250px);
+ object-fit:cover;
  border-radius:10px;
- background:rgba(42,25,16,.58);
- box-shadow:0 6px 20px rgba(0,0,0,.28);
+ cursor:pointer;
+ transition:transform .4s ease;
+}
+
+.photo-card img:hover{
+ transform:scale(1.035);
+}
+
+.photo-caption{
+ text-align:center;
+ padding:9px 3px 4px;
+ color:#53331c;
+ font:600 13px Arial,sans-serif;
+}
+
+.slider-navigation{
+ position:fixed;
+ bottom:18px;
+ left:0;
+ right:0;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:15px;
+ z-index:20;
+}
+
+.nav-arrow{
+ width:40px;
+ height:40px;
+ border-radius:50%;
+ border:1px solid #c89a4e;
+ background:#492b18;
+ color:#ffe2a2;
+ font-size:25px;
  cursor:pointer;
 }
-.photo-card img{
- display:block;width:100%;height:220px;object-fit:cover;
+
+.slide-dots{
+ display:flex;
+ align-items:center;
+ gap:10px;
 }
-.photo-caption{
- text-align:center;padding:13px 8px;
- color:#f5dba9;font-size:14px;
+
+.slide-dot{
+ width:13px;
+ height:13px;
+ padding:0;
+ border-radius:50%;
+ border:2px solid #a9782c;
+ background:transparent;
+ cursor:pointer;
 }
-.slide-btn{
- position:absolute;top:43%;transform:translateY(-50%);
- width:38px;height:48px;border-radius:7px;
- background:rgba(54,30,17,.9);
- border:1px solid #d6b16e;color:#f3d18b;
- font-size:25px;cursor:pointer;z-index:2;
+
+.slide-dot.active{
+ background:#bd842b;
 }
-.slide-btn.prev{left:0}
-.slide-btn.next{right:0}
-.slide-btn:hover{background:#80532c}
-.lightbox{
- display:none;position:fixed;inset:0;z-index:100;
- background:rgba(0,0,0,.94);
- align-items:center;justify-content:center;padding:25px;
-}
-.lightbox img{max-width:95%;max-height:88vh;object-fit:contain}
-.lightbox-close{
- position:absolute;right:25px;top:15px;
- font-size:40px;color:white;cursor:pointer;
-}
+
 .gallery-footer{
- text-align:center;padding:25px;
- color:#f0d9b5;border-top:1px solid #a9854d;
- background:rgba(35,20,12,.38);font-size:13px;
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ text-align:center;
+ padding:5px;
+ font:11px Arial;
+ color:#53331c;
+ background:rgba(255,248,235,.55);
 }
-@media(max-width:800px){
- .photo-card{flex:0 0 calc((100% - 18px)/2)}
- .photo-card img{height:180px}
- .gallery-header h1{font-size:28px}
+
+.lightbox{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:200;
+ background:rgba(0,0,0,.93);
+ justify-content:center;
+ align-items:center;
+ padding:20px;
 }
-@media(max-width:500px){
- .gallery-container{padding:10px 12px 45px}
- .slider-wrap{padding:0 30px}
- .photo-track{gap:12px}
- .photo-card{flex:0 0 100%}
- .photo-card img{height:230px}
- .category-title{font-size:20px}
- .slide-btn{width:28px;height:42px;font-size:20px}
+
+.lightbox img{
+ max-width:95%;
+ max-height:88vh;
+ object-fit:contain;
+}
+
+.lightbox-close{
+ position:absolute;
+ right:25px;
+ top:12px;
+ color:white;
+ font:42px Arial;
+ cursor:pointer;
+}
+
+@media(max-width:700px){
+ .slide{
+  padding:78px 12px 90px;
+  min-height:100vh;
+ }
+ .gallery-logo{
+  width:145px;
+  height:62px;
+ }
+ .gallery-header{
+  margin-bottom:20px;
+ }
+ .gallery-title{
+  font-size:32px;
+ }
+ .category-title{
+  padding:9px 17px;
+  font-size:18px;
+ }
+ .photo-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+ }
+ .photo-card{
+  padding:4px;
+  border-radius:11px;
+ }
+ .photo-card img{
+  height:clamp(125px,21vh,180px);
+  border-radius:7px;
+ }
+ .photo-caption{
+  font-size:11px;
+  padding:7px 2px 3px;
+ }
+}
+
+@media(max-width:380px){
+ .gallery-title{font-size:28px}
+ .photo-grid{gap:7px}
+ .photo-card img{height:125px}
 }
 </style>
 </head>
 
 <body>
-<div class="page-overlay"></div>
 
 <a href="index.html" class="back-button">← Back</a>
 
-<header class="gallery-header">
- <img src="keeper-logo.jpeg" alt="KEEPER Logo" class="gallery-logo">
- <h1>PHOTO GALLERY</h1>
- <div class="gold-line"></div>
- <p>Our Journey • Our People • Our Milestones</p>
-</header>
+<main class="gallery" id="gallery">
 
-<main class="gallery-container" id="gallery"></main>
+<!-- SLIDE 1 -->
+<section class="slide active">
+ <header class="gallery-header">
+  <img class="gallery-logo" src="keeper-logo.jpeg" alt="KEEPER Logo">
+  <h1 class="gallery-title">Photo Gallery</h1>
+  <div class="category-title">Events &amp; Milestones</div>
+  <div class="gold-line"></div>
+ </header>
 
-<div class="lightbox" id="lightbox" onclick="closePhoto()">
- <span class="lightbox-close">&times;</span>
- <img id="largePhoto" src="" alt="KEEPER Gallery Photo">
+ <div class="photo-grid">
+  <div class="photo-card"><img src="keeper-event-01.jpeg" alt="Event 1"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="keeper-event-02.jpeg" alt="Event 2"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="keeper-event-03.jpeg" alt="Event 3"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="keeper-event-04.jpeg" alt="Event 4"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="keeper-event-05.jpeg" alt="Event 5"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="keeper-event-06.jpeg" alt="Event 6"><div class="photo-caption">KEEPER Memories</div></div>
+ </div>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide">
+ <header class="gallery-header">
+  <img class="gallery-logo" src="keeper-lolo.jpeg" alt="KEEPER Logo">
+  <h1 class="gallery-title">Photo Gallery</h1>
+  <div class="category-title">Events &amp; Milestones</div>
+  <div class="gold-line"></div>
+ </header>
+
+ <div class="photo-grid">
+  <div class="photo-card"><img src="keeper-event-07.jpeg" alt="Event 7"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="keeper-event-08.jpeg" alt="Event 8"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="keeper-event-09.jpeg" alt="Event 9"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="keeper-event-11.jpeg" alt="Event 11"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="1000073502.jpeg" alt="Event memory"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="1000073498.jpeg" alt="Event memory"><div class="photo-caption">KEEPER Memories</div></div>
+ </div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide">
+ <header class="gallery-header">
+  <img class="gallery-logo" src="keeper-lolo.jpeg" alt="KEEPER Logo">
+  <h1 class="gallery-title">Photo Gallery</h1>
+  <div class="category-title">Exhibitions &amp; Product Events</div>
+  <div class="gold-line"></div>
+ </header>
+
+ <div class="photo-grid">
+  <div class="photo-card"><img src="keeper-exhibition-01.jpeg" alt="Exhibition"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="keeper-product-event-01.jpeg" alt="Product event"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="keeper-product-demo-01.jpeg" alt="Product demo"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="keeper-store-event-01.jpeg" alt="Store event"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="1000073500.jpeg" alt="Product event memory"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="keeper-event-11.jpeg" alt="Event memory"><div class="photo-caption">KEEPER Memories</div></div>
+ </div>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide">
+ <header class="gallery-header">
+  <img class="gallery-logo" src="keeper-lolo.jpeg" alt="KEEPER Logo">
+  <h1 class="gallery-title">Photo Gallery</h1>
+  <div class="category-title">Team, Office &amp; Showroom</div>
+  <div class="gold-line"></div>
+ </header>
+
+ <div class="photo-grid">
+  <div class="photo-card"><img src="keeper-team-event-01.jpeg" alt="Team event"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="keeper-team-event-02.jpeg" alt="Team celebration"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="keeper-building-01.jpeg" alt="KEEPER building"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="keeper-office-01.jpeg" alt="Office"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="keeper-office-02.jpeg" alt="Office"><div class="photo-caption">KEEPER Memories</div></div>
+  <div class="photo-card"><img src="keeper-showroom-01.jpeg" alt="Showroom"><div class="photo-caption">KEEPER Memories</div></div>
+ </div>
+</section>
+
+<div class="slider-navigation">
+ <button class="nav-arrow" onclick="changeSlide(-1)" aria-label="Previous slide">‹</button>
+ <div class="slide-dots" id="slideDots"></div>
+ <button class="nav-arrow" onclick="changeSlide(1)" aria-label="Next slide">›</button>
 </div>
 
-<footer class="gallery-footer">
- © KEEPER Appliances India. All Rights Reserved.
-</footer>
+<div class="gallery-footer">© KEEPER Appliances India. All Rights Reserved.</div>
+
+</main>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+ <span class="lightbox-close">&times;</span>
+ <img id="lightboxImage" src="" alt="Gallery image">
+</div>
 
 <script>
-const galleryGroups = [
- {
-  title:"Events & Milestones",
-  photos:[
-   "keeper-event-01.jpeg",
-   "keeper-event-02.jpeg",
-   "keeper-event-03.jpeg",
-   "keeper-event-04.jpeg",
-   "keeper-event-05.jpeg",
-   "keeper-event-06.jpeg",
-   "keeper-event-07.jpeg",
-   "keeper-event-08.jpeg",
-   "keeper-event-09.jpeg",
-   "keeper-event-11.jpeg",
-   "1000073502.jpeg",
-   "1000073498.jpeg",
-   "1000073500.jpeg"
-  ]
- },
- {
-  title:"Exhibitions & Product Events",
-  photos:[
-   "keeper-exhibition-01.jpeg",
-   "keeper-product-event-01.jpeg",
-   "keeper-product-demo-01.jpeg",
-   "keeper-store-event-01.jpeg"
-  ]
- },
- {
-  title:"Team & Celebrations",
-  photos:[
-   "keeper-team-event-01.jpeg",
-   "keeper-team-event-02.jpeg"
-  ]
- },
- {
-  title:"Office & Showroom",
-  photos:[
-   "keeper-building-01.jpeg",
-   "keeper-office-01.jpeg",
-   "keeper-office-02.jpeg",
-   "keeper-showroom-01.jpeg"
-  ]
- }
-];
+const slides = Array.from(document.querySelectorAll(".slide"));
+const dotsContainer = document.getElementById("slideDots");
+let currentSlide = 0;
+let slideTimer;
 
-const gallery=document.getElementById("gallery");
-
-galleryGroups.forEach((group,index)=>{
- const section=document.createElement("section");
- section.className="category-section";
-
- const heading=document.createElement("h2");
- heading.className="category-title";
- heading.textContent=group.title;
-
- const wrap=document.createElement("div");
- wrap.className="slider-wrap";
-
- const track=document.createElement("div");
- track.className="photo-track";
- track.id="track-"+index;
-
- group.photos.forEach((photo)=>{
-  const card=document.createElement("div");
-  card.className="photo-card";
-
-  const img=document.createElement("img");
-  img.src=photo;
-  img.alt=group.title;
-  img.loading="lazy";
-  img.onerror=()=>card.remove();
-  img.onclick=()=>openPhoto(photo);
-
-  const caption=document.createElement("div");
-  caption.className="photo-caption";
-  caption.textContent="KEEPER Memories";
-
-  card.append(img,caption);
-  track.appendChild(card);
+slides.forEach((slide,index)=>{
+ const dot=document.createElement("button");
+ dot.className="slide-dot"+(index===0?" active":"");
+ dot.setAttribute("aria-label","Slide "+(index+1));
+ dot.addEventListener("click",()=>{
+  showSlide(index);
+  restartTimer();
  });
-
- const prev=document.createElement("button");
- prev.className="slide-btn prev";
- prev.innerHTML="&#8249;";
- prev.setAttribute("aria-label","Previous photos");
- prev.onclick=()=>slide(index,-1);
-
- const next=document.createElement("button");
- next.className="slide-btn next";
- next.innerHTML="&#8250;";
- next.setAttribute("aria-label","Next photos");
- next.onclick=()=>slide(index,1);
-
- wrap.append(prev,track,next);
- section.append(heading,wrap);
- gallery.appendChild(section);
+ dotsContainer.appendChild(dot);
 });
 
-function slide(index,direction){
- const track=document.getElementById("track-"+index);
- const card=track.querySelector(".photo-card");
- if(!card)return;
- const gap=parseFloat(getComputedStyle(track).gap)||0;
- track.scrollBy({
-  left:direction*(card.offsetWidth+gap),
-  behavior:"smooth"
+function showSlide(index){
+ currentSlide=(index+slides.length)%slides.length;
+
+ slides.forEach((slide,i)=>{
+  slide.classList.toggle("active",i===currentSlide);
+ });
+
+ Array.from(dotsContainer.children).forEach((dot,i)=>{
+  dot.classList.toggle("active",i===currentSlide);
  });
 }
 
-function openPhoto(photo){
- document.getElementById("largePhoto").src=photo;
- document.getElementById("lightbox").style.display="flex";
+function changeSlide(direction){
+ showSlide(currentSlide+direction);
+ restartTimer();
 }
-function closePhoto(){
+
+function restartTimer(){
+ clearInterval(slideTimer);
+ slideTimer=setInterval(()=>{
+  showSlide(currentSlide+1);
+ },5000);
+}
+
+restartTimer();
+
+document.querySelectorAll(".photo-card img").forEach(img=>{
+ img.addEventListener("click",()=>{
+  document.getElementById("lightboxImage").src=img.src;
+  document.getElementById("lightbox").style.display="flex";
+ });
+});
+
+function closeLightbox(){
  document.getElementById("lightbox").style.display="none";
 }
 
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closePhoto();
-});
-
-galleryGroups.forEach((group,index)=>{
- setInterval(()=>{
-  const track=document.getElementById("track-"+index);
-  if(!track || track.children.length<2)return;
-  const card=track.querySelector(".photo-card");
-  if(!card)return;
-  const gap=parseFloat(getComputedStyle(track).gap)||0;
-  const step=card.offsetWidth+gap;
-  if(track.scrollLeft+track.clientWidth>=track.scrollWidth-5){
-   track.scrollTo({left:0,behavior:"smooth"});
-  }else{
-   track.scrollBy({left:step,behavior:"smooth"});
-  }
- },4000);
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape")closeLightbox();
+ if(event.key==="ArrowRight")changeSlide(1);
+ if(event.key==="ArrowLeft")changeSlide(-1);
 });
 </script>
+
 </body>
 </html>
+
