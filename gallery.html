@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo Gallery | KEEPER</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:#fff;
+  background:#21140f url('photo-gallery-bg.png') center/cover fixed;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(24,14,9,.84);
+  z-index:-1;
+}
+.gallery-header{
+  text-align:center;
+  padding:35px 15px 25px;
+}
+.gallery-logo{
+  width:145px;
+  max-height:85px;
+  object-fit:contain;
+  margin-bottom:15px;
+}
+.gallery-header h1{
+  color:#e8c47a;
+  font-size:34px;
+  letter-spacing:3px;
+  margin:5px 0 10px;
+}
+.gallery-header p{
+  color:#eee0c8;
+  font-size:15px;
+  letter-spacing:1px;
+}
+.gold-line{
+  width:90px;
+  height:2px;
+  background:#d5ad62;
+  margin:18px auto;
+}
+.back-button{
+  position:fixed;
+  top:18px;
+  left:18px;
+  z-index:10;
+  background:#4a291a;
+  color:#f3d28d;
+  border:1px solid #c49a50;
+  padding:11px 19px;
+  border-radius:25px;
+  text-decoration:none;
+  font-size:14px;
+}
+.gallery-container{
+  max-width:1250px;
+  margin:auto;
+  padding:10px 22px 60px;
+}
+.category-title{
+  color:#e8c47a;
+  font-size:22px;
+  margin:35px 0 18px;
+  padding-bottom:12px;
+  border-bottom:1px solid rgba(220,184,116,.4);
+}
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.photo-card{
+  overflow:hidden;
+  border:1px solid rgba(215,177,105,.55);
+  border-radius:9px;
+  background:#38251b;
+  cursor:pointer;
+  transition:.3s;
+}
+.photo-card:hover{
+  transform:translateY(-5px);
+  border-color:#e8c47a;
+  box-shadow:0 10px 25px #0008;
+}
+.photo-card img{
+  width:100%;
+  height:230px;
+  display:block;
+  object-fit:cover;
+}
+.photo-caption{
+  padding:13px;
+  text-align:center;
+  color:#f0d8aa;
+  font-size:14px;
+}
+.lightbox{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:99;
+  background:rgba(0,0,0,.94);
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+}
+.lightbox img{
+  max-width:95%;
+  max-height:88vh;
+  object-fit:contain;
+}
+.lightbox-close{
+  position:absolute;
+  top:18px;
+  right:25px;
+  color:white;
+  font-size:38px;
+  cursor:pointer;
+}
+.gallery-footer{
+  text-align:center;
+  padding:25px;
+  color:#d9c5a4;
+  border-top:1px solid #8c693c;
+  font-size:13px;
+}
+@media(max-width:800px){
+  .photo-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .photo-card img{height:175px}
+  .gallery-header h1{font-size:27px}
+}
+@media(max-width:480px){
+  .photo-grid{grid-template-columns:1fr}
+  .photo-card img{height:240px}
+  .gallery-container{padding:10px 15px 40px}
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="back-button">← Back</a>
+
+<header class="gallery-header">
+  <img src="keeper-lolo.jpeg" alt="KEEPER Logo" class="gallery-logo">
+  <h1>PHOTO GALLERY</h1>
+  <div class="gold-line"></div>
+  <p>Our Journey • Our People • Our Milestones</p>
+</header>
+
+<main class="gallery-container">
+
+<h2 class="category-title">Events & Milestones</h2>
+<div class="photo-grid" id="events"></div>
+
+<h2 class="category-title">Exhibitions & Product Events</h2>
+<div class="photo-grid" id="exhibitions"></div>
+
+<h2 class="category-title">Team & Celebrations</h2>
+<div class="photo-grid" id="team"></div>
+
+<h2 class="category-title">Office & Showroom</h2>
+<div class="photo-grid" id="office"></div>
+
+</main>
+
+<div class="lightbox" id="lightbox" onclick="closePhoto()">
+  <span class="lightbox-close">&times;</span>
+  <img id="largePhoto" src="" alt="Gallery photo">
+</div>
+
+<footer class="gallery-footer">
+  © KEEPER Appliances India. All Rights Reserved.
+</footer>
+
+<script>
+const galleryGroups = {
+  events: [
+    "keeper-event-01.jpeg",
+    "keeper-event-02.jpeg",
+    "keeper-event-03.jpeg",
+    "keeper-event-04.jpeg",
+    "keeper-event-05.jpeg",
+    "keeper-event-06.jpeg",
+    "keeper-event-07.jpeg",
+    "keeper-event-08.jpeg",
+    "keeper-event-09.jpeg",
+    "keeper-event-11.jpeg",
+    "1000073502.jpeg",
+    "1000073498.jpeg",
+    "1000073500.jpeg"
+  ],
+  exhibitions: [
+    "keeper-exhibition-01.jpeg",
+    "keeper-product-event-01.jpeg",
+    "keeper-product-demo-01.jpeg",
+    "keeper-store-event-01.jpeg"
+  ],
+  team: [
+    "keeper-team-event-01.jpeg",
+    "keeper-team-event-02.jpeg"
+  ],
+  office: [
+    "keeper-building-01.jpeg",
+    "keeper-office-01.jpeg",
+    "keeper-office-02.jpeg",
+    "keeper-showroom-01.jpeg"
+  ]
+};
+
+function createGallery(){
+  Object.entries(galleryGroups).forEach(([group,photos])=>{
+    const container=document.getElementById(group);
+    photos.forEach((photo,index)=>{
+      const card=document.createElement("div");
+      card.className="photo-card";
+
+      const img=document.createElement("img");
+      img.src=photo;
+      img.alt="KEEPER Gallery Photo";
+      img.loading="lazy";
+      img.onerror=()=>card.style.display="none";
+      img.onclick=()=>openPhoto(photo);
+
+      const caption=document.createElement("div");
+      caption.className="photo-caption";
+      caption.textContent="KEEPER Memories";
+
+      card.appendChild(img);
+      card.appendChild(caption);
+      container.appendChild(card);
+    });
+  });
+}
+
+function openPhoto(photo){
+  document.getElementById("largePhoto").src=photo;
+  document.getElementById("lightbox").style.display="flex";
+}
+function closePhoto(){
+  document.getElementById("lightbox").style.display="none";
+}
+createGallery();
+</script>
+
+</body>
+</html>
