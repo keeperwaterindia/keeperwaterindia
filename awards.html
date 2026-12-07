@@ -98,20 +98,24 @@ html, body {
 
 .award-card {
   grid-column: span 2;
+  width: 92%;
+  height: 88%;
+  justify-self: center;
+  align-self: center;
   min-width: 0;
   min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 9px;
-  background: rgba(255, 250, 239, 0.92);
+  padding: 8px;
+  background: rgba(255, 250, 239, 0.94);
   border: 2px solid #c99a43;
   border-radius: 14px;
   box-shadow: 0 4px 12px rgba(82, 49, 15, 0.18);
   overflow: hidden;
   cursor: pointer;
 }
-
+  
 .award-card:nth-child(4) {
   grid-column: 2 / span 2;
 }
@@ -250,20 +254,27 @@ html, body {
     bottom: 0;
   }
 }
+  .awards-logo {
+    position: absolute;
+    top: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: auto;
+    object-fit: contain;
+    z-index: 10;
+}
+  
 </style>
 </head>
 
 <body>
 
 <div class="awards-page">
-
+<img src="keeper-logo.jpeg" alt="KEEPER Logo" class="awards-logo">
 <a href="index.html" class="back-button">← Back</a>
 
-<header class="awards-heading">
-  <h1>Awards & Recognition</h1>
-  <p>Recognition for Our Commitment to<br>Water Quality, Innovation & Training</p>
-  <div class="heading-divider"></div>
-</header>
+
 
 <main class="awards-slides">
 
@@ -345,7 +356,10 @@ function showSlide(index) {
 function changeSlide(direction) {
   showSlide(currentSlide + direction);
 }
-
+setInterval(() => {
+  changeSlide(1);
+}, 5000);
+  
 function openLightbox(card) {
   const image = card.querySelector("img");
   document.getElementById("lightboxImage").src = image.src;
