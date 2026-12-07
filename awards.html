@@ -4,158 +4,251 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KEEPER | Awards & Certificates</title>
+<title>KEEPER | Awards & Recognition</title>
 
 <style>
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    min-height: 100%;
-}
-
-body {
-    background: #f8eee0;
-    font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: Georgia, serif;
 }
 
 .awards-page {
-    position: relative;
-    width: 100%;
-    min-height: 100vh;
-    height: 950px;
-    max-height: 1200px;
-    overflow: hidden;
-    background-image: url("keeper-awards-background.png");
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 580px;
+  position: relative;
+  overflow: hidden;
+  background: url("keeper-awards-background.png") center center / 100% 100% no-repeat;
+  padding: 2vh 4vw 3vh;
 }
 
 .back-button {
-    position: absolute;
-    top: 15px;
-    left: 20px;
-    z-index: 50;
-    padding: 10px 20px;
-    color: #f5d58b;
-    background: #432313;
-    border: 1px solid #d6ad58;
-    border-radius: 25px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
+  position: absolute;
+  top: 2%;
+  left: 2%;
+  z-index: 20;
+  padding: 9px 18px;
+  background: #492313;
+  color: #f5d58b;
+  border: 1px solid #d6ad58;
+  border-radius: 25px;
+  text-decoration: none;
+  font: 600 14px Arial, sans-serif;
 }
 
-.awards-gallery {
-    position: absolute;
-    top: 29%;
-    left: 5%;
-    right: 5%;
-    bottom: 14%;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+.awards-heading {
+  height: 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #492313;
+  padding-top: 2%;
+}
+
+.awards-heading h1 {
+  font-size: clamp(25px, 3.5vw, 48px);
+  margin: 0 0 8px;
+  font-weight: bold;
+}
+
+.awards-heading p {
+  font-family: Arial, sans-serif;
+  font-size: clamp(13px, 1.5vw, 19px);
+  margin: 0;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.heading-divider {
+  width: 30%;
+  height: 2px;
+  margin-top: 13px;
+  background: linear-gradient(to right, transparent, #bd8728, transparent);
+}
+
+.awards-slides {
+  height: 66%;
+  position: relative;
+}
+
+.award-slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 12px 16px;
+  padding: 4px 0 45px;
+}
+
+.award-slide.active {
+  display: grid;
 }
 
 .award-card {
-    min-width: 0;
-    min-height: 0;
-    padding: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background: rgba(255, 252, 244, 0.72);
-    border: 1.5px solid #c99a43;
-    border-radius: 13px;
-    box-shadow: 0 4px 12px rgba(80, 45, 12, 0.16);
+  grid-column: span 2;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px;
+  background: rgba(255, 250, 239, 0.92);
+  border: 2px solid #c99a43;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(82, 49, 15, 0.18);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.award-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.award-card:nth-child(5) {
+  grid-column: 4 / span 2;
 }
 
 .award-card img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    border-radius: 6px;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 5px;
 }
 
-.awards-navigation {
-    position: absolute;
-    bottom: 5.5%;
-    left: 0;
-    right: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
+.slider-navigation {
+  position: absolute;
+  bottom: 1.5%;
+  left: 0;
+  right: 0;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  z-index: 10;
 }
 
 .nav-arrow {
-    width: 42px;
-    height: 42px;
-    border: 1px solid #d6ad58;
-    border-radius: 50%;
-    background: #432313;
-    color: #f5d58b;
-    font-size: 23px;
-    cursor: pointer;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #c99a43;
+  background: #492313;
+  color: #f5d58b;
+  font-size: 23px;
+  cursor: pointer;
 }
 
 .slide-dots {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
 }
 
 .slide-dot {
-    width: 13px;
-    height: 13px;
-    border: 2px solid #b98224;
-    border-radius: 50%;
-    background: transparent;
-    cursor: pointer;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #bd8728;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
 }
 
 .slide-dot.active {
-    background: #b98224;
+  background: #bd8728;
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(20, 12, 6, 0.92);
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.lightbox.show {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 92vw;
+  max-height: 88vh;
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 25px;
+  color: white;
+  font: 36px Arial;
+  cursor: pointer;
 }
 
 @media (max-width: 600px) {
-    .awards-page {
-        height: 900px;
-        min-height: 900px;
-    }
+  html, body {
+    overflow: auto;
+  }
 
-    .awards-gallery {
-        top: 27%;
-        left: 4%;
-        right: 4%;
-        bottom: 15%;
-        gap: 8px;
-    }
+  .awards-page {
+    height: auto;
+    min-height: 100svh;
+    padding: 65px 4vw 75px;
+    background-size: cover;
+  }
 
-    .award-card {
-        padding: 5px;
-        border-radius: 8px;
-    }
+  .awards-heading {
+    height: auto;
+    min-height: 150px;
+  }
 
-    .awards-navigation {
-        bottom: 5%;
-        gap: 12px;
-    }
+  .awards-heading h1 {
+    font-size: 27px;
+  }
 
-    .nav-arrow {
-        width: 36px;
-        height: 36px;
-        font-size: 20px;
-    }
+  .awards-slides {
+    height: 650px;
+  }
+
+  .award-slide {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 10px;
+    padding-bottom: 48px;
+  }
+
+  .award-card,
+  .award-card:nth-child(4),
+  .award-card:nth-child(5) {
+    grid-column: span 1;
+  }
+
+  .award-card:nth-child(5) {
+    grid-column: 1 / span 2;
+    width: 50%;
+    justify-self: center;
+  }
+
+  .slider-navigation {
+    bottom: 0;
+  }
 }
 </style>
 </head>
@@ -164,97 +257,113 @@ body {
 
 <div class="awards-page">
 
-    <a href="index.html" class="back-button">← Back</a>
+<a href="index.html" class="back-button">← Back</a>
 
-    <div class="awards-gallery" id="awardsGallery"></div>
+<header class="awards-heading">
+  <h1>Awards & Recognition</h1>
+  <p>Recognition for Our Commitment to<br>Water Quality, Innovation & Training</p>
+  <div class="heading-divider"></div>
+</header>
 
-    <div class="awards-navigation">
-        <button class="nav-arrow" onclick="changeAwardSlide(-1)">‹</button>
-        <div class="slide-dots" id="awardDots"></div>
-        <button class="nav-arrow" onclick="changeAwardSlide(1)">›</button>
+<main class="awards-slides">
+
+  <section class="award-slide active">
+    <div class="award-card" onclick="openLightbox(this)">
+      <img src="award-water-auditing.jpeg" alt="Water Auditing Training">
     </div>
+    <div class="award-card" onclick="openLightbox(this)">
+      <img src="award-water-quality.jpeg" alt="Water Quality Training">
+    </div>
+    <div class="award-card" onclick="openLightbox(this)">
+      <img src="award-industrial-exhibition.jpeg" alt="Industrial Exhibition">
+    </div>
+    <div class="award-card" onclick="openLightbox(this)">
+      <img src="award-participation.jpeg" alt="Certificate of Participation">
+    </div>
+    <div class="award-card" onclick="openLightbox(this)">
+      <img src="award-district-industry.jpeg" alt="District Industry Award">
+    </div>
+  </section>
 
+  <section class="award-slide">
+    <div class="award-card" onclick="openLightbox(this)">
+      <img src="award-skill-india.jpeg" alt="Skill India Certificate">
+    </div>
+    <div class="award-card" onclick="openLightbox(this)">
+      <img src="award-iso-9001.jpeg" alt="ISO 9001 Certificate">
+    </div>
+    <div class="award-card" onclick="openLightbox(this)">
+      <img src="award-uttrakhand-state.jpeg" alt="Uttarakhand State Award">
+    </div>
+    <div class="award-card" onclick="openLightbox(this)">
+      <img src="award-ceremony.jpeg" alt="Award Ceremony">
+    </div>
+    <div class="award-card" onclick="openLightbox(this)">
+      <img src="award-media-interview.jpeg" alt="Media Interview">
+    </div>
+  </section>
+
+  <div class="slider-navigation">
+    <button class="nav-arrow" onclick="changeSlide(-1)" aria-label="Previous slide">‹</button>
+    <div class="slide-dots" id="slideDots"></div>
+    <button class="nav-arrow" onclick="changeSlide(1)" aria-label="Next slide">›</button>
+  </div>
+
+</main>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close">&times;</span>
+  <img id="lightboxImage" src="" alt="Award certificate">
 </div>
 
 <script>
-const awardSlides = [
-    [
-        "award-water-auditing.jpeg",
-        "award-water-quality.jpeg",
-        "award-industrial-exhibition.jpeg"
-    ],
-    [
-        "award-participation.jpeg",
-        "award-district-industry.jpeg",
-        "award-skill-india.jpeg"
-    ],
-    [
-        "award-iso-9001.jpeg",
-        "award-uttarakhand-state.jpeg"
-    ],
-    [
-        "award-ceremony.jpeg",
-        "award-media-interview.jpeg"
-    ]
-];
+const slides = document.querySelectorAll(".award-slide");
+const dotsContainer = document.getElementById("slideDots");
+let currentSlide = 0;
 
-let currentAwardSlide = 0;
-let awardTimer;
+slides.forEach((slide, index) => {
+  const dot = document.createElement("button");
+  dot.className = "slide-dot" + (index === 0 ? " active" : "");
+  dot.setAttribute("aria-label", "Slide " + (index + 1));
+  dot.onclick = () => showSlide(index);
+  dotsContainer.appendChild(dot);
+});
 
-const awardsGallery = document.getElementById("awardsGallery");
-const awardDots = document.getElementById("awardDots");
+function showSlide(index) {
+  currentSlide = (index + slides.length) % slides.length;
 
-function showAwardSlide(index) {
-    currentAwardSlide =
-        (index + awardSlides.length) % awardSlides.length;
+  slides.forEach((slide, i) => {
+    slide.classList.toggle("active", i === currentSlide);
+  });
 
-    awardsGallery.innerHTML = "";
-
-    awardSlides[currentAwardSlide].forEach((image, i) => {
-        const card = document.createElement("div");
-        card.className = "award-card";
-
-        const img = document.createElement("img");
-        img.src = image;
-        img.alt = "KEEPER Award " + (i + 1);
-
-        card.appendChild(img);
-        awardsGallery.appendChild(card);
-    });
-
-    awardDots.innerHTML = "";
-
-    awardSlides.forEach((slide, i) => {
-        const dot = document.createElement("button");
-        dot.className = "slide-dot" +
-            (i === currentAwardSlide ? " active" : "");
-
-        dot.setAttribute("aria-label", "Slide " + (i + 1));
-        dot.onclick = () => {
-            showAwardSlide(i);
-            restartAwardTimer();
-        };
-
-        awardDots.appendChild(dot);
-    });
+  document.querySelectorAll(".slide-dot").forEach((dot, i) => {
+    dot.classList.toggle("active", i === currentSlide);
+  });
 }
 
-function changeAwardSlide(direction) {
-    showAwardSlide(currentAwardSlide + direction);
-    restartAwardTimer();
+function changeSlide(direction) {
+  showSlide(currentSlide + direction);
 }
 
-function restartAwardTimer() {
-    clearInterval(awardTimer);
-    awardTimer = setInterval(() => {
-        showAwardSlide(currentAwardSlide + 1);
-    }, 5000);
+function openLightbox(card) {
+  const image = card.querySelector("img");
+  document.getElementById("lightboxImage").src = image.src;
+  document.getElementById("lightbox").classList.add("show");
 }
 
-showAwardSlide(0);
-restartAwardTimer();
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("show");
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closeLightbox();
+  if (event.key === "ArrowRight") changeSlide(1);
+  if (event.key === "ArrowLeft") changeSlide(-1);
+});
 </script>
 
 </body>
 </html>
+
 
