@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media & Press | KEEPER</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    overflow: hidden;
+    background: #f5eee4;
+}
+
+.media-page {
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    position: relative;
+    background-image: url('media-press-bg.png');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    padding: 12px 4.5% 42px;
+}
+
+/* Back button */
+.back-button {
+    position: absolute;
+    top: 16px;
+    left: 5%;
+    z-index: 20;
+    text-decoration: none;
+    color: #fff;
+    background: #7d3024;
+    border: 1px solid #d6a45d;
+    border-radius: 25px;
+    padding: 8px 20px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 0 3px 8px #0003;
+}
+
+/* Logo */
+.media-logo {
+    width: 135px;
+    max-height: 65px;
+    object-fit: contain;
+    margin-top: 2px;
+    position: relative;
+    z-index: 5;
+}
+
+/* Heading */
+.media-heading {
+    color: #603024;
+    font-size: clamp(27px, 3vw, 38px);
+    font-weight: bold;
+    text-align: center;
+    margin: 3px 0 8px;
+    text-shadow: 0 1px 1px #fff;
+}
+
+.media-subheading {
+    background: linear-gradient(90deg, #a8442c, #d77a3e, #a8442c);
+    color: white;
+    padding: 8px 38px;
+    min-width: 280px;
+    text-align: center;
+    font-size: clamp(15px, 1.6vw, 20px);
+    font-weight: bold;
+    letter-spacing: 1px;
+    border: 1px solid #f1c77e;
+    box-shadow: 0 3px 7px #0002;
+    margin-bottom: 13px;
+}
+
+/* Slides */
+.slides-area {
+    width: 100%;
+    max-width: 1250px;
+    flex: 1;
+    min-height: 0;
+    position: relative;
+}
+
+.media-slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 3px 8px 8px;
+}
+
+.media-slide.active {
+    display: grid;
+}
+
+/* Photo cards */
+.media-card {
+    min-width: 0;
+    min-height: 0;
+    background: #fffaf2;
+    border: 2px solid #c98252;
+    border-radius: 12px;
+    padding: 7px;
+    box-shadow: 0 3px 10px #49251935;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.media-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px #49251945;
+}
+
+.media-card img {
+    width: 100%;
+    height: calc(100% - 23px);
+    object-fit: contain;
+    background: #eee7dc;
+    border-radius: 6px;
+}
+
+.media-card span {
+    height: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #65402f;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* Last slide: 2 centered photos */
+.media-slide.last-slide {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: 1fr;
+    align-items: center;
+}
+
+.media-slide.last-slide .media-card {
+    grid-column: span 2;
+    height: 88%;
+}
+
+.media-slide.last-slide .media-card:first-child {
+    grid-column: 2 / span 2;
+}
+
+.media-slide.last-slide .media-card:last-child {
+    grid-column: 4 / span 2;
+}
+
+/* Navigation */
+.media-navigation {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    z-index: 10;
+}
+
+.nav-arrow {
+    width: 31px;
+    height: 31px;
+    border: none;
+    border-radius: 50%;
+    background: #713326;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px #0003;
+}
+
+.nav-arrow:hover {
+    background: #a84c32;
+}
+
+.dots {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #c9a68a;
+    border: 1px solid #86513b;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: #843a29;
+    transform: scale(1.25);
+}
+
+/* Footer */
+.media-footer {
+    position: absolute;
+    bottom: 7px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #75513e;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    z-index: 5;
+}
+
+/* Enlarged photo */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 35px;
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+    border: 3px solid #d39a62;
+    border-radius: 5px;
+    background: white;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: white;
+    font-size: 38px;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .media-page {
+        padding: 9px 4% 42px;
+        min-height: 0;
+        background-size: 100% 100%;
+    }
+
+    .media-logo {
+        width: 100px;
+        max-height: 48px;
+        margin-top: 22px;
+    }
+
+    .back-button {
+        top: 10px;
+        left: 4%;
+        padding: 6px 13px;
+        font-size: 11px;
+    }
+
+    .media-heading {
+        font-size: 25px;
+        margin: 2px 0 6px;
+    }
+
+    .media-subheading {
+        min-width: 210px;
+        padding: 6px 20px;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .media-slide {
+        gap: 7px;
+        padding: 3px;
+    }
+
+    .media-card {
+        padding: 4px;
+        border-width: 1.5px;
+        border-radius: 8px;
+    }
+
+    .media-card img {
+        height: calc(100% - 20px);
+    }
+
+    .media-card span {
+        height: 20px;
+        font-size: 9px;
+    }
+
+    .media-navigation {
+        bottom: 4px;
+        gap: 8px;
+    }
+
+    .nav-arrow {
+        width: 27px;
+        height: 27px;
+        font-size: 17px;
+    }
+
+    .dot {
+        width: 7px;
+        height: 7px;
+    }
+
+    .media-footer {
+        font-size: 8px;
+        bottom: 5px;
+    }
+
+    .lightbox {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="media-page">
+
+    <a href="index.html" class="back-button">← Back</a>
+
+    <img src="keeper-logo.jpeg" alt="KEEPER Logo" class="media-logo">
+
+    <h1 class="media-heading">Media & Press</h1>
+
+    <div class="media-subheading">KEEPER IN THE NEWS</div>
+
+    <div class="slides-area" id="slidesArea">
+
+        <div class="media-slide active">
+            <div class="media-card"><img src="media-press-01.jpeg" alt="Media coverage 1"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-02.jpeg" alt="Media coverage 2"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-03.jpeg" alt="Media coverage 3"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-04.jpeg" alt="Media coverage 4"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-05.jpeg" alt="Media coverage 5"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-06.jpeg" alt="Media coverage 6"><span>Media Coverage</span></div>
+        </div>
+
+        <div class="media-slide">
+            <div class="media-card"><img src="media-press-07.jpeg" alt="Media coverage 7"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-08.jpeg" alt="Media coverage 8"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-09.jpeg" alt="Media coverage 9"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-10.jpeg" alt="Media coverage 10"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-11.jpeg" alt="Media coverage 11"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-12.jpeg" alt="Media coverage 12"><span>Media Coverage</span></div>
+        </div>
+
+        <div class="media-slide">
+            <div class="media-card"><img src="media-press-13.jpeg" alt="Media coverage 13"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-14.jpeg" alt="Media coverage 14"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-15.jpeg" alt="Media coverage 15"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-16.jpeg" alt="Media coverage 16"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-17.jpeg" alt="Media coverage 17"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-18.jpeg" alt="Media coverage 18"><span>Media Coverage</span></div>
+        </div>
+
+        <div class="media-slide">
+            <div class="media-card"><img src="media-press-19.jpeg" alt="Media coverage 19"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-20.jpeg" alt="Media coverage 20"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-21.jpeg" alt="Media coverage 21"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-22.jpeg" alt="Media coverage 22"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-23.jpeg" alt="Media coverage 23"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-24.jpeg" alt="Media coverage 24"><span>Media Coverage</span></div>
+        </div>
+
+        <div class="media-slide">
+            <div class="media-card"><img src="media-press-25.jpeg" alt="Media coverage 25"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-26.jpeg" alt="Media coverage 26"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-27.jpeg" alt="Media coverage 27"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-28.jpeg" alt="Media coverage 28"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-29.jpeg" alt="Media coverage 29"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-30.jpeg" alt="Media coverage 30"><span>Media Coverage</span></div>
+        </div>
+
+        <div class="media-slide last-slide">
+            <div class="media-card"><img src="media-press-31.jpeg" alt="Media coverage 31"><span>Media Coverage</span></div>
+            <div class="media-card"><img src="media-press-32.jpeg" alt="Media coverage 32"><span>Media Coverage</span></div>
+        </div>
+
+    </div>
+
+    <div class="media-navigation">
+        <button class="nav-arrow" onclick="changeSlide(-1)" aria-label="Previous slide">‹</button>
+        <div class="dots" id="dots"></div>
+        <button class="nav-arrow" onclick="changeSlide(1)" aria-label="Next slide">›</button>
+    </div>
+
+    <div class="media-footer">
+        © KEEPER Appliances India | All Rights Reserved
+    </div>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="Close" onclick="closeLightbox()">×</button>
+    <img id="lightboxImage" src="" alt="Enlarged media photo">
+</div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.media-slide');
+const dotsContainer = document.getElementById('dots');
+let autoSlide;
+
+slides.forEach((slide, index) => {
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (index === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Go to slide ' + (index + 1));
+    dot.addEventListener('click', () => goToSlide(index));
+    dotsContainer.appendChild(dot);
+});
+
+const dots = document.querySelectorAll('.dot');
+
+function showSlide(index) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+
+    currentSlide = (index + slides.length) % slides.length;
+
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+}
+
+function changeSlide(direction) {
+    showSlide(currentSlide + direction);
+    resetAutoSlide();
+}
+
+function goToSlide(index) {
+    showSlide(index);
+    resetAutoSlide();
+}
+
+function startAutoSlide() {
+    autoSlide = setInterval(() => {
+        showSlide(currentSlide + 1);
+    }, 5000);
+}
+
+function resetAutoSlide() {
+    clearInterval(autoSlide);
+    startAutoSlide();
+}
+
+startAutoSlide();
+
+/* Click photo to enlarge */
+document.querySelectorAll('.media-card img').forEach(img => {
+    img.addEventListener('click', () => {
+        document.getElementById('lightboxImage').src = img.src;
+        document.getElementById('lightbox').classList.add('show');
+    });
+});
+
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('show');
+}
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeLightbox();
+});
+</script>
+
+</body>
+</html>
