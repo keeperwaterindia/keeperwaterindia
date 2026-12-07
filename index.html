@@ -2674,7 +2674,7 @@ footer{
   padding: 13px 15px !important;
   margin: 0 !important;
   font-size: 16px !important;
-  font-weight: 600 !important;
+  font-weight: 400 !important;
   line-height: 1.4 !important;
   color: #493323 !important;
   border-bottom: 1px solid rgba(150,110,55,.22) !important;
@@ -2689,10 +2689,11 @@ footer{
   <style>
 .keeper-nav-dropdown > summary::after {
   content: "▾";
-  float: right;
-  font-size: 15px;
-  color: #493323;
-  margin-right: 5px;
+  display: inline-block;
+  float: none;
+  margin-left: 7px;
+  font-size: 13px;
+  color: inherit;
 }
 
 .keeper-nav-dropdown[open] > summary::after {
