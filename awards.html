@@ -15,51 +15,66 @@ html, body {
     margin: 0;
     padding: 0;
     width: 100%;
-    background: #f8eee4;
+    min-height: 100%;
+}
+
+body {
+    background: #f8eee0;
+    font-family: Arial, sans-serif;
 }
 
 .awards-page {
     position: relative;
     width: 100%;
-    min-height: 1800px;
-    aspect-ratio: 2 / 3;
-    background-image: url("keeper-awards-background.jpeg");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
+    min-height: 100vh;
+    height: 950px;
+    max-height: 1200px;
     overflow: hidden;
+    background-image: url("keeper-awards-background.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.back-button {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    z-index: 50;
+    padding: 10px 20px;
+    color: #f5d58b;
+    background: #432313;
+    border: 1px solid #d6ad58;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .awards-gallery {
     position: absolute;
-    top: 21%;
-    left: 3%;
-    right: 3%;
-    bottom: 7%;
+    top: 29%;
+    left: 5%;
+    right: 5%;
+    bottom: 14%;
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    grid-template-rows: repeat(4, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 14px;
 }
 
 .award-card {
-    grid-column: span 2;
     min-width: 0;
     min-height: 0;
     padding: 8px;
-    background: linear-gradient(145deg, #fffdf9, #f5e8d8);
-    border: 2px solid #d6a64b;
-    border-radius: 13px;
-    box-shadow:
-        0 5px 14px rgba(54, 29, 14, 0.20),
-        inset 0 0 0 2px #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-}
-
-.award-card:nth-child(n+7) {
-    grid-column: span 3;
+    background: rgba(255, 252, 244, 0.72);
+    border: 1.5px solid #c99a43;
+    border-radius: 13px;
+    box-shadow: 0 4px 12px rgba(80, 45, 12, 0.16);
 }
 
 .award-card img {
@@ -70,97 +85,176 @@ html, body {
     border-radius: 6px;
 }
 
+.awards-navigation {
+    position: absolute;
+    bottom: 5.5%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.nav-arrow {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #d6ad58;
+    border-radius: 50%;
+    background: #432313;
+    color: #f5d58b;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.slide-dots {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.slide-dot {
+    width: 13px;
+    height: 13px;
+    border: 2px solid #b98224;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.slide-dot.active {
+    background: #b98224;
+}
+
 @media (max-width: 600px) {
     .awards-page {
-        aspect-ratio: auto;
-        min-height: 2300px;
-        background-size: 100% 100%;
+        height: 900px;
+        min-height: 900px;
     }
 
     .awards-gallery {
-        top: 16%;
-        left: 3%;
-        right: 3%;
-        bottom: 5%;
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: repeat(5, 1fr);
-        gap: 10px;
+        top: 27%;
+        left: 4%;
+        right: 4%;
+        bottom: 15%;
+        gap: 8px;
     }
 
-    .award-card,
-    .award-card:nth-child(n+7) {
-        grid-column: span 1;
+    .award-card {
         padding: 5px;
-        border-radius: 9px;
+        border-radius: 8px;
     }
-}
-.back-button {
-    position: fixed;
-    top: 15px;
-    left: 15px;
-    z-index: 1000;
-    padding: 10px 20px;
-    background: #432313;
-    color: #f5d58b;
-    border: 1px solid #d6ad58;
-    border-radius: 25px;
-    text-decoration: none;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+
+    .awards-navigation {
+        bottom: 5%;
+        gap: 12px;
+    }
+
+    .nav-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+    }
 }
 </style>
 </head>
 
 <body>
-<a href="index.html" class="back-button">← Back</a>
+
 <div class="awards-page">
 
-    <div class="awards-gallery">
+    <a href="index.html" class="back-button">← Back</a>
 
-        <div class="award-card">
-            <img src="award-water-auditing.jpeg" alt="Water Auditing Workshop">
-        </div>
+    <div class="awards-gallery" id="awardsGallery"></div>
 
-        <div class="award-card">
-            <img src="award-water-quality.jpeg" alt="Water Quality Workshop">
-        </div>
-
-        <div class="award-card">
-            <img src="award-industrial-exhibition.jpeg" alt="Industrial Exhibition Award">
-        </div>
-
-        <div class="award-card">
-            <img src="award-participation.jpeg" alt="Certificate of Participation">
-        </div>
-
-        <div class="award-card">
-            <img src="award-district-industry.jpeg" alt="District Industry Award">
-        </div>
-
-        <div class="award-card">
-            <img src="award-skill-india.jpeg" alt="Skill India Certificate">
-        </div>
-
-        <div class="award-card">
-            <img src="award-iso-9001.jpeg" alt="ISO 9001 Certificate">
-        </div>
-
-        <div class="award-card">
-            <img src="award-uttrakhand-state.jpeg" alt="Uttarakhand State Award">
-        </div>
-
-        <div class="award-card">
-            <img src="award-ceremony.jpeg" alt="Award Ceremony">
-        </div>
-
-        <div class="award-card">
-            <img src="award-media-interview.jpeg" alt="Media Interview">
-        </div>
-
+    <div class="awards-navigation">
+        <button class="nav-arrow" onclick="changeAwardSlide(-1)">‹</button>
+        <div class="slide-dots" id="awardDots"></div>
+        <button class="nav-arrow" onclick="changeAwardSlide(1)">›</button>
     </div>
+
 </div>
+
+<script>
+const awardSlides = [
+    [
+        "award-water-auditing.jpeg",
+        "award-water-quality.jpeg",
+        "award-industrial-exhibition.jpeg"
+    ],
+    [
+        "award-participation.jpeg",
+        "award-district-industry.jpeg",
+        "award-skill-india.jpeg"
+    ],
+    [
+        "award-iso-9001.jpeg",
+        "award-uttarakhand-state.jpeg"
+    ],
+    [
+        "award-ceremony.jpeg",
+        "award-media-interview.jpeg"
+    ]
+];
+
+let currentAwardSlide = 0;
+let awardTimer;
+
+const awardsGallery = document.getElementById("awardsGallery");
+const awardDots = document.getElementById("awardDots");
+
+function showAwardSlide(index) {
+    currentAwardSlide =
+        (index + awardSlides.length) % awardSlides.length;
+
+    awardsGallery.innerHTML = "";
+
+    awardSlides[currentAwardSlide].forEach((image, i) => {
+        const card = document.createElement("div");
+        card.className = "award-card";
+
+        const img = document.createElement("img");
+        img.src = image;
+        img.alt = "KEEPER Award " + (i + 1);
+
+        card.appendChild(img);
+        awardsGallery.appendChild(card);
+    });
+
+    awardDots.innerHTML = "";
+
+    awardSlides.forEach((slide, i) => {
+        const dot = document.createElement("button");
+        dot.className = "slide-dot" +
+            (i === currentAwardSlide ? " active" : "");
+
+        dot.setAttribute("aria-label", "Slide " + (i + 1));
+        dot.onclick = () => {
+            showAwardSlide(i);
+            restartAwardTimer();
+        };
+
+        awardDots.appendChild(dot);
+    });
+}
+
+function changeAwardSlide(direction) {
+    showAwardSlide(currentAwardSlide + direction);
+    restartAwardTimer();
+}
+
+function restartAwardTimer() {
+    clearInterval(awardTimer);
+    awardTimer = setInterval(() => {
+        showAwardSlide(currentAwardSlide + 1);
+    }, 5000);
+}
+
+showAwardSlide(0);
+restartAwardTimer();
+</script>
 
 </body>
 </html>
+
