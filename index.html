@@ -4793,16 +4793,18 @@ if (keeperMenuToggle && keeperHeader && keeperNavigation) {
 </script>
   
 <style>
-/* MOBILE HERO SIZE FIX */
-@media (max-width: 850px) {
-    .hero {
-        height: 650px !important;
-        min-height: 650px !important;
-        max-height: 650px !important;
-        overflow: hidden;
+/* KEEPER DESKTOP-LIKE MOBILE VIEW */
+@media screen and (max-width: 850px) {
+    html, body {
+        width: 1200px !important;
+        min-width: 1200px !important;
+    }
+
+    body {
+        zoom: 0.55;
     }
 }
 </style>
-
+  
 </body>
 </html>
