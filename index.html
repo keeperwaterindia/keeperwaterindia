@@ -142,7 +142,15 @@ footer{
   padding:30px 15px;
 }
 @media(max-width:850px){
-  header{height:auto;min-height:75px;padding:15px 5%;flex-wrap:wrap}
+ header{
+    height:auto;
+    min-height:75px;
+    padding:15px 5%;
+    flex-wrap:wrap;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
   nav{width:100%;overflow-x:auto;gap:20px;padding-top:16px}
   nav a{white-space:nowrap;font-size:12px}
   .demo{font-size:12px;padding:10px 15px}
@@ -2657,7 +2665,19 @@ footer{
 .keeper-main-nav {
   display: none;
 }
+@media (min-width: 851px) {
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 9999;
+    }
 
+    body {
+        padding-top: 82px;
+    }
+}
 </style>
  <style>
 .keeper-nav-dropdown {
