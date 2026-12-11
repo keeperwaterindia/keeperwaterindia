@@ -2676,6 +2676,60 @@ footer{
   display: none;
 }
 
+/* KEEPER MOBILE HERO - ALL 3 SLIDES FIX */
+
+@media (max-width: 850px) {
+
+  /* FIRST SLIDE - MULTIPLE PRODUCTS */
+  .keeper-products {
+    position: absolute;
+    width: 98%;
+    height: 38%;
+    right: 1%;
+    bottom: 40%;
+    transform: translateY(-35px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .keeper-products img,
+  .keeper-products img:nth-child(n) {
+    max-height: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+  }
+
+  /* SECOND SLIDE - PANCH IONIZER */
+  .keeper-second-product {
+    position: absolute;
+    width: 80%;
+    height: 42%;
+    right: 10%;
+    bottom: 10%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  /* THIRD SLIDE - TECHNOLOGY PRODUCT */
+  .keeper-third-products {
+    position: absolute;
+    width: 95%;
+    height: 38%;
+    right: 2%;
+    bottom: 8%;
+  }
+
+  .keeper-third-products img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+}
+
 </style>
  <style>
 .keeper-nav-dropdown {
